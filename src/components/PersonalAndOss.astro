@@ -1,5 +1,17 @@
 ---
 import { OPEN_SOURCE_WORK, OTHER_PERSONAL_APPS } from '../data/products';
+
+const SAMAGRA_DEMO_APPS = [
+  { letter: 'B', name: 'Browser', sub: 'Web · HTTPS' },
+  { letter: 'C', name: 'Cifro Vault', sub: 'com.pp.cifro' },
+  { letter: 'F', name: 'Files', sub: 'Local Storage' },
+  { letter: 'M', name: 'Maratha Shivmudra', sub: 'PWA Portal' },
+  { letter: 'N', name: 'Notes', sub: 'Offline Markdown' },
+  { letter: 'P', name: 'PaySpeak', sub: 'com.pp.payspeak' },
+  { letter: 'S', name: 'Samagra Settings', sub: 'Gesture Rail' },
+  { letter: 'T', name: 'Terminal', sub: 'zsh · Dev Shell' },
+];
+const SAMAGRA_ALPHABET = ['A', 'B', 'C', 'D', 'F', 'G', 'I', 'L', 'M', 'N', 'P', 'R', 'S', 'T', 'V', 'Z'];
 ---
 
 <section id="open-source" class="section">
@@ -10,35 +22,82 @@ import { OPEN_SOURCE_WORK, OTHER_PERSONAL_APPS } from '../data/products';
         Tools, launchers &amp; <span class="serif-accent" style="color:var(--accent);">Flutter open source.</span>
       </h2>
       <p class="lead">
-        Beyond Cifro, PaySpeak, and Maratha Shivmudra, I build custom Android utilities, publish reusable Dart/Flutter packages on pub.dev, and maintain open architecture blueprints.
+        Beyond Cifro, PaySpeak, and Maratha Shivmudra, I build custom Android utilities, publish reusable Dart/Flutter packages on pub.dev, and maintain open architecture blueprints under my <a href="https://github.com/Wing-Works" target="_blank" rel="noopener noreferrer" class="inline-link">Wing-Works</a> organization.
       </p>
     </div>
 
-    <!-- Personal Android App: Samagra Launcher -->
+    <!-- Personal Android App: Samagra Launcher + Live Edge A-Z Gaussian Wave Scrubber -->
     <div class="oss-featured-grid">
       {OTHER_PERSONAL_APPS.map((app) => (
         <article class="oss-launcher-card reveal-on-scroll">
-          <div class="oss-launcher-card__head">
-            <div>
-              <span class="mono" style="font-size:0.7rem;color:var(--accent);font-weight:700;letter-spacing:0.08em;">
-                {app.category.toUpperCase()}
-              </span>
-              <h3 class="h3" style="margin-top:0.2rem;">{app.name}</h3>
-              <p style="margin:0.25rem 0 0;color:var(--muted);font-size:0.9rem;">{app.tagline}</p>
+          <div class="oss-launcher-split">
+            <div class="oss-launcher-copy">
+              <div class="oss-launcher-card__head">
+                <div>
+                  <span class="mono" style="font-size:0.7rem;color:var(--accent);font-weight:700;letter-spacing:0.08em;">
+                    {app.category.toUpperCase()}
+                  </span>
+                  <h3 class="h3" style="margin-top:0.2rem;">{app.name}</h3>
+                  <p style="margin:0.25rem 0 0;color:var(--muted);font-size:0.9rem;">{app.tagline}</p>
+                </div>
+                <span class="tag tag--accent">{app.status}</span>
+              </div>
+
+              <p style="margin:0;color:var(--ink-2);font-size:0.93rem;line-height:1.6;">
+                {app.summary}
+              </p>
+
+              <ul style="margin:0;padding-left:1.2rem;color:var(--ink-2);font-size:0.89rem;display:grid;gap:0.38rem;">
+                {app.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                {app.stack.map((s) => <span class="tag">{s}</span>)}
+              </div>
             </div>
-            <span class="tag tag--accent">{app.status}</span>
-          </div>
 
-          <p style="margin:0;color:var(--ink-2);font-size:0.93rem;line-height:1.6;">
-            {app.summary}
-          </p>
+            <!-- Live Tactile Micro-Sandbox: Edge A-Z Gaussian Wave Scrubber -->
+            <div class="samagra-sandbox" id="samagra-sandbox" data-no-inspect="true" aria-label="Interactive Samagra Launcher A to Z edge wave demo">
+              <div class="samagra-sandbox__head">
+                <span class="mono">EDGE A–Z WAVE DEMO</span>
+                <span class="mono" style="color:var(--accent);">Glide edge →</span>
+              </div>
 
-          <ul style="margin:0;padding-left:1.2rem;color:var(--ink-2);font-size:0.89rem;display:grid;gap:0.38rem;">
-            {app.highlights.map((h) => <li>{h}</li>)}
-          </ul>
+              <div class="samagra-phone">
+                <div class="samagra-bubble" id="samagra-bubble" aria-hidden="true">C</div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-            {app.stack.map((s) => <span class="tag">{s}</span>)}
+                <div class="samagra-apps" id="samagra-app-list">
+                  {SAMAGRA_DEMO_APPS.map((demoApp, idx) => (
+                    <div
+                      class={`samagra-app-row ${idx === 1 ? 'is-active' : ''}`}
+                      data-samagra-letter={demoApp.letter}
+                    >
+                      <span class="samagra-app-icon">{demoApp.letter}</span>
+                      <div class="samagra-app-meta">
+                        <strong>{demoApp.name}</strong>
+                        <span>{demoApp.sub}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div
+                  class="samagra-rail"
+                  id="samagra-rail"
+                  role="slider"
+                  aria-label="Samagra alphabetical edge scrubber"
+                  aria-valuemin="0"
+                  aria-valuemax={SAMAGRA_ALPHABET.length - 1}
+                  aria-valuenow="2"
+                  aria-valuetext="C"
+                  tabindex="0"
+                >
+                  {SAMAGRA_ALPHABET.map((ch) => (
+                    <span class="samagra-rail-ch" data-ch={ch}>{ch}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </article>
       ))}
@@ -46,7 +105,7 @@ import { OPEN_SOURCE_WORK, OTHER_PERSONAL_APPS } from '../data/products';
 
     <!-- pub.dev Packages & Open-Source Architecture Repos -->
     <div style="margin-top:2.25rem;">
-      <div class="eyebrow">PUB.DEV PACKAGES &amp; ARCHITECTURE REPOSITORIES</div>
+      <div class="eyebrow">PUB.DEV PACKAGES &amp; WING-WORKS ARCHITECTURE REPOSITORIES</div>
       <div class="oss-grid">
         {OPEN_SOURCE_WORK.map((item) => (
           <article class="oss-card reveal-on-scroll">

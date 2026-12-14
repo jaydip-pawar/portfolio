@@ -18,8 +18,9 @@ const {
   isNotePage = false,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, SITE.siteUrl).toString();
-const ogImage = new URL('/og-image.png', SITE.siteUrl).toString();
+const baseOrigin = Astro.site?.toString() || SITE.siteUrl;
+const canonicalUrl = new URL(canonicalPath, baseOrigin).toString();
+const ogImage = new URL('/og-image.png', baseOrigin).toString();
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -27,9 +28,15 @@ const personJsonLd = {
   name: SITE.fullName,
   jobTitle: 'Senior Flutter Engineer & Mobile Architect',
   description: SITE.seoDescription,
-  url: SITE.siteUrl,
+  url: baseOrigin,
   email: `mailto:${SITE.email}`,
-  sameAs: [SITE.links.github, SITE.links.linkedin, SITE.links.cifroWeb, SITE.links.payspeakWeb],
+  sameAs: [
+    SITE.links.github,
+    SITE.links.linkedin,
+    SITE.links.cifroWeb,
+    SITE.links.payspeakWeb,
+    SITE.links.shivmudraWeb,
+  ].filter(Boolean),
   knowsAbout: [
     'Flutter',
     'Dart',
@@ -55,17 +62,21 @@ const personJsonLd = {
     <meta name="theme-color" content="#090B0E" />
 
     <!-- Open Graph / Social Preview -->
+    <meta property="og:site_name" content={SITE.shortName} />
     <meta property="og:type" content={isNotePage ? 'article' : 'website'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.shortName} — ${SITE.roleLine}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Fast Non-Blocking Preconnected Fonts (Space Grotesk + Instrument Serif + JetBrains Mono + Noto Serif Devanagari) -->
+    <!-- Fast Non-Blocking Preconnected Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -93,19 +104,28 @@ const personJsonLd = {
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
 
-    <!-- Instant Theme & Recruiter Mode Hydration Before Paint (Prevents Flash) -->
+    <!-- Instant Theme, Recruiter Mode & Theme-Color Hydration Before Paint -->
     <script is:inline>
       (() => {
         try {
+          const THEME_BG = { obsidian: '#090B0E', paper: '#F5F2EB', phosphor: '#070D0B', clay: '#120F0D' };
           const params = new URLSearchParams(window.location.search);
           const storedTheme = localStorage.getItem('jp_theme');
-          if (storedTheme && ['obsidian', 'paper', 'phosphor', 'clay'].includes(storedTheme)) {
-            document.documentElement.dataset.theme = storedTheme;
-          }
+          const activeTheme =
+            storedTheme && Object.prototype.hasOwnProperty.call(THEME_BG, storedTheme)
+              ? storedTheme
+              : 'obsidian';
+          document.documentElement.dataset.theme = activeTheme;
+
+          const recParam = params.get('recruiter');
           const wantsRecruiter =
-            params.get('recruiter') === '1' || localStorage.getItem('jp_mode') === 'recruiter';
+            recParam === '1' || (recParam !== '0' && localStorage.getItem('jp_mode') === 'recruiter');
           if (wantsRecruiter) {
             document.documentElement.dataset.mode = 'recruiter';
+          }
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', wantsRecruiter ? '#FFFFFF' : THEME_BG[activeTheme]);
           }
         } catch {}
       })();

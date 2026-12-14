@@ -3,6 +3,8 @@ import { SITE } from '../data/site';
 import { EDUCATION, ENTERPRISE_CONTRIBUTIONS, EXPERIENCE_TIMELINE } from '../data/experience';
 import { FOUNDED_PRODUCTS, OPEN_SOURCE_WORK, OTHER_PERSONAL_APPS, SHIVMUDRA_PROJECT } from '../data/products';
 import { SKILL_GROUPS, SKILL_NODES } from '../data/skills';
+
+const SENIOR_EDUCATION = EDUCATION.filter((ed) => !ed.degree.toLowerCase().includes('class 10'));
 ---
 
 <!doctype html>
@@ -60,8 +62,8 @@ import { SKILL_GROUPS, SKILL_NODES } from '../data/skills';
       li { margin-bottom: 1.5px; color: #1e293b; }
       .edu-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
         font-size: 8.4pt;
         break-inside: avoid;
       }
@@ -83,7 +85,7 @@ import { SKILL_GROUPS, SKILL_NODES } from '../data/skills';
       <section>
         <h2>Summary</h2>
         <p>
-          Senior Flutter Engineer with 6+ years of experience building and evolving scalable cross-platform systems across fintech and enterprise domains. Owned architecture and end-to-end delivery of multi-geo banking platforms, driving performance optimization, maintainable system design, and engineering process improvements. Experienced in modular architecture design, CI/CD implementation, and automation workflows to enhance development velocity, code quality, and long-term system reliability.
+          Senior Flutter Engineer with <strong>6+ years of experience</strong> architecting and shipping scalable cross-platform fintech and enterprise systems. Currently building internal enterprise Flutter Web banking applications for ICICI Bank via Skillmine Technology. Previously Architecture &amp; Technical Lead at Snapwork Technologies — architected ICICI’s iMobile Global across 6 geographies, reduced login latency from ~6s to ~2s, mentored 5 engineers, and led the iGlobal / RIB web+mobile ecosystem. Independently founded Cifro (Flutter + 5-crate Rust zero-knowledge privacy ecosystem) and PaySpeak (Native Kotlin + 668 KB ONNX neural soundbox).
         </p>
       </section>
 
@@ -180,7 +182,7 @@ import { SKILL_GROUPS, SKILL_NODES } from '../data/skills';
       <section>
         <h2>Education</h2>
         <div class="edu-grid">
-          {EDUCATION.map((ed) => (
+          {SENIOR_EDUCATION.map((ed) => (
             <div>
               <strong>{ed.degree}</strong><br />
               <span>{ed.institution} · {ed.year} · {ed.score}</span>

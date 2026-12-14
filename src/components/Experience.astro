@@ -42,6 +42,19 @@ import { ENTERPRISE_CONTRIBUTIONS, EXPERIENCE_TIMELINE } from '../data/experienc
             ))}
           </ul>
 
+          {item.id === 'snapwork' && (
+            <div class="latency-meter" aria-label="Authentication latency optimization from 6 seconds down to 2 seconds">
+              <div class="latency-meter__head mono">
+                <span>AUTH LOGIN LATENCY · IMOBILE GLOBAL</span>
+                <span style="color:var(--ok);font-weight:700;">~6.0s → ~2.0s (−67%)</span>
+              </div>
+              <div class="latency-meter__track">
+                <div class="latency-meter__before"></div>
+                <div class="latency-meter__after"></div>
+              </div>
+            </div>
+          )}
+
           <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
             {item.tags.map((t) => (
               <span class="tag">{t}</span>

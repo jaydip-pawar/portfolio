@@ -6,25 +6,39 @@ import { NAV_LINKS, RECRUITER_NAV_LINKS, SITE } from '../data/site';
   <div class="container site-header__inner">
     <a class="brand-mark magnetic" href="/">
       <span class="brand-mark__badge" aria-hidden="true">JP</span>
-      <span>jaydip<span style="color:var(--accent);">.dev</span></span>
+      <span>{SITE.brandLeft}<span style="color:var(--accent);">{SITE.brandRight}</span></span>
       <span class="sr-only"> — {SITE.shortName} Home</span>
     </a>
 
-    <!-- Studio Mode Navigation -->
-    <nav class="header-nav header-nav--studio" aria-label="Primary navigation">
+    <!-- Studio Mode Navigation + Spring-Sliding Active Capsule -->
+    <nav id="header-nav-studio" class="header-nav header-nav--studio" aria-label="Primary navigation">
+      <span id="header-nav-pill" class="header-nav__pill" aria-hidden="true"></span>
       {NAV_LINKS.map((item) => (
         <a href={item.href}>{item.label}</a>
       ))}
     </nav>
 
     <!-- Recruiter Mode Navigation (jumps cleanly inside the one-page dossier!) -->
-    <nav class="header-nav header-nav--recruiter" aria-label="Recruiter dossier navigation">
+    <nav id="header-nav-recruiter" class="header-nav header-nav--recruiter" aria-label="Recruiter dossier navigation">
+      <span id="header-rec-pill" class="header-nav__pill" aria-hidden="true"></span>
       {RECRUITER_NAV_LINKS.map((item) => (
         <a href={item.href}>{item.label}</a>
       ))}
     </nav>
 
     <div class="header-actions">
+      <!-- Compact Rolling Section Odometer on Tablet & Mobile (<= 1024px) -->
+      <button
+        type="button"
+        id="mobile-section-pill"
+        class="mobile-section-pill"
+        data-open-palette
+        title="Current section — tap to jump anywhere (Cmd/Ctrl + K)"
+      >
+        <span id="mobile-section-idx" class="mobile-section-pill__idx">01/10</span>
+        <span id="mobile-section-name" class="mobile-section-pill__name">Hero</span>
+      </button>
+
       <button
         type="button"
         class="pill-toggle magnetic"
@@ -47,5 +61,10 @@ import { NAV_LINKS, RECRUITER_NAV_LINKS, SITE } from '../data/site';
         <span class="sr-only">Command Center</span>
       </button>
     </div>
+  </div>
+
+  <!-- 1.5px GPU-Composited Reading Progress Hairline -->
+  <div class="header-progress" aria-hidden="true">
+    <div id="header-progress-fill" class="header-progress__fill"></div>
   </div>
 </header>

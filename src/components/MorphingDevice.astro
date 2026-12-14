@@ -79,76 +79,102 @@
                 <div class="morph-progress-track">
                   <div id="morph-progress-fill" class="morph-progress-fill"></div>
                 </div>
+                <span id="device-cad-badge" class="device-cad-badge">296 × 468px</span>
               </div>
 
-              <div id="morph-device-chassis" class="device-chassis" data-form="phone" data-widget="MorphingDevice">
-                <div class="device-chrome">
-                  <div class="traffic-dots device-dots" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="device-island" aria-hidden="true"></div>
-                  <div id="device-url-bar" class="device-url">app://mobile-shell</div>
-                  <span id="device-chrome-title">Android / iOS · 390×844</span>
+              <div class="device-cad-frame">
+                <div class="device-cad-top" aria-hidden="true">
+                  <span class="device-cad-line"></span>
+                  <span id="device-dim-w" class="device-cad-val">← 296px →</span>
+                  <span class="device-cad-line"></span>
                 </div>
 
-                <!-- Reflowing Native Layout Preview -->
-                <div id="device-native-screen" class="device-screen" data-form="phone">
-                  <div class="screen-pane screen-pane--sidebar">
-                    <span class="screen-kicker">NAV RAIL</span>
-                    <span class="mono" style="font-size:0.72rem;color:var(--accent);">● Dashboard</span>
-                    <span class="mono" style="font-size:0.72rem;color:var(--muted);">○ Modules</span>
-                    <span class="mono" style="font-size:0.72rem;color:var(--muted);">○ Native Core</span>
-                    <span class="mono" style="font-size:0.72rem;color:var(--muted);">○ Telemetry</span>
-                  </div>
-
-                  <div class="screen-pane">
-                    <span id="device-screen-kicker" class="screen-kicker">MOBILE TARGET · ANDROID &amp; IOS</span>
-                    <strong id="device-screen-headline" style="font-size:1.02rem;line-height:1.25;">
-                      Compact Touch-First Shell
-                    </strong>
-                    <p id="device-screen-sub" style="margin:0;font-size:0.8rem;color:var(--ink-2);line-height:1.45;">
-                      Bottom navigation, fluid gesture physics, hardware-backed storage, and native platform channels.
-                    </p>
-                    <div class="screen-stat-grid" style="margin-top:0.35rem;">
-                      <div class="screen-mini-box">
-                        <span id="device-stat1-k" style="color:var(--muted);">Frame Budget</span>
-                        <strong id="device-stat1-v">60 / 120 FPS</strong>
+                <div class="device-cad-row">
+                  <div id="morph-device-chassis" class="device-chassis" data-form="phone" data-widget="MorphingDevice">
+                    <div class="device-chrome">
+                      <div class="traffic-dots device-dots" aria-hidden="true">
+                        <span></span><span></span><span></span>
                       </div>
-                      <div class="screen-mini-box">
-                        <span id="device-stat2-k" style="color:var(--muted);">Architecture</span>
-                        <strong id="device-stat2-v">Clean + DDD</strong>
+                      <div class="device-island" aria-hidden="true"></div>
+                      <div id="device-url-bar" class="device-url">app://mobile-shell</div>
+                      <span id="device-chrome-title">Android / iOS · 390×844</span>
+                    </div>
+
+                    <!-- Reflowing Native Layout Preview -->
+                    <div id="device-native-screen" class="device-screen" data-form="phone">
+                      <div class="screen-pane screen-pane--sidebar">
+                        <span class="screen-kicker">NAV RAIL</span>
+                        <span class="mono" style="font-size:0.72rem;color:var(--accent);">● Dashboard</span>
+                        <span class="mono" style="font-size:0.72rem;color:var(--muted);">○ Modules</span>
+                        <span class="mono" style="font-size:0.72rem;color:var(--muted);">○ Native Core</span>
+                        <span class="mono" style="font-size:0.72rem;color:var(--muted);">○ Telemetry</span>
+                      </div>
+
+                      <div class="screen-pane">
+                        <span id="device-screen-kicker" class="screen-kicker">MOBILE TARGET · ANDROID &amp; IOS</span>
+                        <strong id="device-screen-headline" style="font-size:1.02rem;line-height:1.25;">
+                          Compact Touch-First Shell
+                        </strong>
+                        <p id="device-screen-sub" style="margin:0;font-size:0.8rem;color:var(--ink-2);line-height:1.45;">
+                          Bottom navigation, fluid gesture physics, hardware-backed storage, and native platform channels.
+                        </p>
+                        <div class="screen-stat-grid" style="margin-top:0.35rem;">
+                          <div class="screen-mini-box">
+                            <span id="device-stat1-k" style="color:var(--muted);">Frame Budget</span>
+                            <strong id="device-stat1-v">60 / 120 FPS</strong>
+                          </div>
+                          <div class="screen-mini-box">
+                            <span id="device-stat2-k" style="color:var(--muted);">Architecture</span>
+                            <strong id="device-stat2-v">Clean + DDD</strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="screen-pane screen-pane--inspector">
+                        <span class="screen-kicker">RUNTIME CHECK</span>
+                        <span class="mono" style="font-size:0.68rem;color:var(--ok);">✓ Shared domain</span>
+                        <span class="mono" style="font-size:0.68rem;color:var(--ink-2);">✓ Typed state</span>
+                        <span class="mono" style="font-size:0.68rem;color:var(--ink-2);">✓ Offline ready</span>
+                        <span class="mono" style="font-size:0.68rem;color:var(--accent);">✓ CI verified</span>
+                      </div>
+
+                      <div class="screen-pane screen-pane--web">
+                        <span class="screen-kicker">WEB CAPABILITIES</span>
+                        <strong style="font-size:0.9rem;line-height:1.25;">Built for Real Browsers</strong>
+                        <div style="display:grid;gap:0.35rem;margin-top:0.2rem;font-family:var(--font-mono);font-size:0.69rem;color:var(--ink-2);">
+                          <span><strong style="color:var(--ok);">✓</strong> Path-based deep links &amp; guards</span>
+                          <span><strong style="color:var(--ok);">✓</strong> Responsive grid &amp; keyboard UX</span>
+                          <span><strong style="color:var(--ok);">✓</strong> PWA installable &amp; static edge CDN</span>
+                          <span><strong style="color:var(--ok);">✓</strong> Semantic HTML, SEO &amp; fast loads</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div class="screen-pane screen-pane--inspector">
-                    <span class="screen-kicker">RUNTIME CHECK</span>
-                    <span class="mono" style="font-size:0.68rem;color:var(--ok);">✓ Shared domain</span>
-                    <span class="mono" style="font-size:0.68rem;color:var(--ink-2);">✓ Typed state</span>
-                    <span class="mono" style="font-size:0.68rem;color:var(--ink-2);">✓ Offline ready</span>
-                    <span class="mono" style="font-size:0.68rem;color:var(--accent);">✓ CI verified</span>
-                  </div>
+                    <!-- On-Demand Real Compiled Flutter 3.47 Web Mini-Widget -->
+                    <div id="flutter-iframe-wrap" class="flutter-iframe-wrap" data-no-inspect="true"></div>
 
-                  <div class="screen-pane screen-pane--web">
-                    <span class="screen-kicker">WEB CAPABILITIES</span>
-                    <strong style="font-size:0.9rem;line-height:1.25;">Built for Real Browsers</strong>
-                    <div style="display:grid;gap:0.35rem;margin-top:0.2rem;font-family:var(--font-mono);font-size:0.69rem;color:var(--ink-2);">
-                      <span><strong style="color:var(--ok);">✓</strong> Path-based deep links &amp; guards</span>
-                      <span><strong style="color:var(--ok);">✓</strong> Responsive grid &amp; keyboard UX</span>
-                      <span><strong style="color:var(--ok);">✓</strong> PWA installable &amp; static edge CDN</span>
-                      <span><strong style="color:var(--ok);">✓</strong> Semantic HTML, SEO &amp; fast loads</span>
+                    <div class="screen-nav-bottom" aria-hidden="true">
+                      <span style="color:var(--accent);">Home</span>
+                      <span>Search</span>
+                      <span>Activity</span>
+                      <span>Settings</span>
                     </div>
+
+                    <!-- Tactile Right-Bezel Resize Handle -->
+                    <button
+                      type="button"
+                      id="device-resize-handle"
+                      class="device-resize-handle"
+                      title="Drag bezel to resize across Phone, Tablet, Desktop & Browser"
+                      aria-label="Drag right bezel to resize device preview"
+                    >
+                      <span aria-hidden="true"></span>
+                    </button>
                   </div>
-                </div>
 
-                <!-- On-Demand Real Compiled Flutter 3.47 Web Mini-Widget -->
-                <div id="flutter-iframe-wrap" class="flutter-iframe-wrap"></div>
-
-                <div class="screen-nav-bottom" aria-hidden="true">
-                  <span style="color:var(--accent);">Home</span>
-                  <span>Search</span>
-                  <span>Activity</span>
-                  <span>Settings</span>
+                  <div class="device-cad-side" aria-hidden="true">
+                    <span id="device-dim-h" class="device-cad-val">↕ 468px</span>
+                  </div>
                 </div>
               </div>
 
@@ -157,7 +183,7 @@
                 <div>
                   <strong style="color:var(--ink);">Real Flutter 3.47 Web Mini-Widget</strong>
                   <span style="color:var(--muted);display:block;font-size:0.68rem;">
-                    0 bytes loaded until clicked — keeps initial page &amp; Lighthouse fast.
+                    0 bytes until clicked · live-synced with Hot Reload themes &amp; chassis morphing.
                   </span>
                 </div>
                 <button type="button" id="boot-flutter-demo-btn" class="btn btn--sm btn--primary">

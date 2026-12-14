@@ -10,11 +10,12 @@ const SECTION_MOODS: SectionMood[] = [
   { id: 'hero', accent: '#1AD2FF', tint: '#0D2636' },
   { id: 'every-screen', accent: '#1AD2FF', tint: '#0E2438' },
   { id: 'about', accent: '#38F5A6', tint: '#0F2622' },
-  { id: 'products', accent: '#FFB020', tint: '#2B1F0F' },
-  { id: 'architecture', accent: '#1AD2FF', tint: '#0B2330' },
-  { id: 'maratha-shivmudra', accent: '#FF6F00', tint: '#2B0D10' },
-  { id: 'skills', accent: '#38BDF8', tint: '#0F1F33' },
   { id: 'experience', accent: '#2BD999', tint: '#0E241E' },
+  { id: 'products', accent: '#FFB020', tint: '#2B1F0F' },
+  { id: 'maratha-shivmudra', accent: '#FF6F00', tint: '#2B0D10' },
+  { id: 'open-source', accent: '#38F5A6', tint: '#0D2522' },
+  { id: 'architecture', accent: '#1AD2FF', tint: '#0B2330' },
+  { id: 'skills', accent: '#38BDF8', tint: '#0F1F33' },
   { id: 'ai-workflow', accent: '#FFB020', tint: '#241B0F' },
   { id: 'sponsor', accent: '#38F5A6', tint: '#0F251E' },
   { id: 'contact', accent: '#1AD2FF', tint: '#0F2230' },
@@ -41,6 +42,8 @@ const FRAG = /* glsl */ `
   uniform float uTime;
   uniform vec2 uResolution;
   uniform vec2 uMouse;
+  uniform float uScroll;
+  uniform float uVelocity;
   uniform vec3 uBase;
   uniform vec3 uTint;
   uniform vec3 uAccent;
@@ -81,11 +84,14 @@ const FRAG = /* glsl */ `
     vec2 m = (uMouse - 0.5) * aspect;
 
     float t = uTime * 0.14;
-    float field = fbm(p * 1.85 + vec2(t, -t * 0.7) + m * 0.22);
-    float ridge = fbm(p * 2.9 - vec2(t * 0.8, t * 0.4) + field * 0.85);
+    float scrollShift = uScroll * 1.15;
+    float velBoost = clamp(abs(uVelocity), 0.0, 1.0);
 
-    // Subtle architectural contour lines
-    float contours = smoothstep(0.04, 0.0, abs(fract(ridge * 6.0) - 0.5)) * 0.12;
+    float field = fbm(p * 1.85 + vec2(t, -t * 0.7 - scrollShift) + m * 0.22);
+    float ridge = fbm(p * (2.9 + velBoost * 0.35) - vec2(t * 0.8, t * 0.4 + scrollShift * 0.6) + field * 0.85);
+
+    // Architectural contour lines sharpen subtly under scroll momentum
+    float contours = smoothstep(0.04, 0.0, abs(fract(ridge * 6.0) - 0.5)) * (0.12 + velBoost * 0.09);
 
     // Soft cursor proximity glow
     float dist = length(p - m);
@@ -102,6 +108,7 @@ const FRAG = /* glsl */ `
 export interface ShaderController {
   setTheme: (themeId: string) => void;
   setSection: (sectionId: string) => void;
+  setScroll: (progress: number, velocity: number) => void;
   setPaused: (paused: boolean) => void;
 }
 
@@ -112,7 +119,6 @@ export function initShaderBackground(): ShaderController | null {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) return null;
 
-  // Probe WebGL support on a temporary canvas first so GPU-disabled environments log zero console errors
   const probe = document.createElement('canvas');
   const hasWebGl = Boolean(
     probe.getContext('webgl2') || probe.getContext('webgl') || probe.getContext('experimental-webgl'),
@@ -153,6 +159,10 @@ export function initShaderBackground(): ShaderController | null {
 
   let targetIsLight = initialTheme === 'paper' ? 1 : 0;
   let curIsLight = targetIsLight;
+  let curScroll = 0;
+  let targetScroll = 0;
+  let curVel = 0;
+  let targetVel = 0;
 
   const mouse = [0.5, 0.5];
   const targetMouse = [0.5, 0.5];
@@ -164,6 +174,8 @@ export function initShaderBackground(): ShaderController | null {
       uTime: { value: 0 },
       uResolution: { value: [window.innerWidth, window.innerHeight] },
       uMouse: { value: mouse },
+      uScroll: { value: 0 },
+      uVelocity: { value: 0 },
       uBase: { value: curBase },
       uTint: { value: curTint },
       uAccent: { value: curAccent },
@@ -209,6 +221,9 @@ export function initShaderBackground(): ShaderController | null {
 
     mouse[0] += (targetMouse[0] - mouse[0]) * 0.06;
     mouse[1] += (targetMouse[1] - mouse[1]) * 0.06;
+    curScroll += (targetScroll - curScroll) * 0.08;
+    curVel += (targetVel - curVel) * 0.1;
+    targetVel *= 0.92;
 
     lerpColor(curBase, targetBase, 0.055);
     lerpColor(curTint, targetTint, 0.055);
@@ -217,6 +232,8 @@ export function initShaderBackground(): ShaderController | null {
 
     program.uniforms.uTime.value = elapsed;
     program.uniforms.uMouse.value = mouse;
+    program.uniforms.uScroll.value = curScroll;
+    program.uniforms.uVelocity.value = curVel;
     program.uniforms.uIsLight.value = curIsLight;
 
     renderer.render({ scene: mesh });
@@ -241,23 +258,6 @@ export function initShaderBackground(): ShaderController | null {
 
   start();
 
-  // Track active section with IntersectionObserver (zero scroll-jank)
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          controller.setSection(entry.target.id);
-        }
-      }
-    },
-    { threshold: 0.35 },
-  );
-
-  for (const mood of SECTION_MOODS) {
-    const el = document.getElementById(mood.id);
-    if (el) observer.observe(el);
-  }
-
   const controller: ShaderController = {
     setTheme(themeId: string) {
       const spec = THEME_BASES[themeId] || THEME_BASES.obsidian;
@@ -268,11 +268,15 @@ export function initShaderBackground(): ShaderController | null {
     },
     setSection(sectionId: string) {
       const activeTheme = document.documentElement.dataset.theme || 'obsidian';
-      if (activeTheme === 'paper') return; // Keep paper palette clean & airy
+      if (activeTheme === 'paper') return;
       const mood = SECTION_MOODS.find((m) => m.id === sectionId);
       if (!mood) return;
       targetTint.set(mood.tint);
       targetAccent.set(mood.accent);
+    },
+    setScroll(progress: number, velocity: number) {
+      targetScroll = Math.max(0, Math.min(1, progress));
+      targetVel = Math.max(-1, Math.min(1, velocity / 40));
     },
     setPaused(nextPaused: boolean) {
       paused = nextPaused;

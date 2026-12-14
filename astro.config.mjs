@@ -1,9 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// UPDATE `site` to your final custom domain (e.g. 'https://jaydip.dev') before deploying.
 export default defineConfig({
-  site: 'https://jaydip-pawar.github.io',
+  site: 'https://jaydip.dev',
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [

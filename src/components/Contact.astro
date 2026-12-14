@@ -33,7 +33,7 @@ const TOPIC_OPTIONS = [
         Let’s build something <span class="serif-accent" style="color:var(--accent);">worth inspecting.</span>
       </h2>
       <p class="lead">
-        {SITE.availability}. Reach out directly for Senior/Lead Flutter engineering roles, mobile architecture consulting, or backing Cifro &amp; PaySpeak.
+        {SITE.availability}. Reach out directly for Senior / Lead Flutter engineering roles, mobile architecture consulting, or backing Cifro &amp; PaySpeak.
       </p>
     </div>
 
@@ -81,11 +81,11 @@ const TOPIC_OPTIONS = [
         </div>
       </div>
 
-      <!-- Working Contact Form with Multi-Layer Spam Protection & Custom Themed Dropdown -->
+      <!-- Contact Form with Custom Themed Dropdown, Real Validation & Instant Copy Fallback -->
       <form id="contact-form" class="contact-card reveal-on-scroll" data-no-inspect="true" novalidate>
-        <div class="mono" style="font-size:0.72rem;color:var(--accent);font-weight:700;">SEND A MESSAGE (SPAM-PROTECTED)</div>
+        <div class="mono" style="font-size:0.72rem;color:var(--accent);font-weight:700;">SEND A DIRECT INQUIRY</div>
 
-        <!-- Honeypot field (hidden from humans; traps automated bots) -->
+        <!-- Honeypot field -->
         <div class="sr-only" aria-hidden="true" style="width:1px;height:1px;overflow:hidden;">
           <label for="company_website">Company Website (leave empty)</label>
           <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" style="width:1px;max-width:1px;" />
@@ -93,12 +93,12 @@ const TOPIC_OPTIONS = [
 
         <div class="form-field">
           <label for="contact-name">Your Name</label>
-          <input id="contact-name" name="name" type="text" required placeholder="Alex Rivera" class="form-input" />
+          <input id="contact-name" name="name" type="text" required placeholder="Alex Rivera" class="form-input" autocomplete="name" />
         </div>
 
         <div class="form-field">
           <label for="contact-email">Work Email</label>
-          <input id="contact-email" name="email" type="email" required placeholder="alex@company.com" class="form-input" />
+          <input id="contact-email" name="email" type="email" required placeholder="alex@company.com" class="form-input" autocomplete="email" />
         </div>
 
         <div class="form-field">
@@ -114,6 +114,7 @@ const TOPIC_OPTIONS = [
               aria-haspopup="listbox"
               aria-expanded="false"
               aria-controls="contact-topic-menu"
+              aria-activedescendant="topic-opt-hiring"
             >
               <span id="contact-topic-value" class="custom-select__value">{TOPIC_OPTIONS[0].label}</span>
               <svg class="custom-select__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -131,6 +132,7 @@ const TOPIC_OPTIONS = [
               {TOPIC_OPTIONS.map((opt, idx) => (
                 <button
                   type="button"
+                  id={`topic-opt-${opt.value}`}
                   role="option"
                   class={`custom-select__option ${idx === 0 ? 'is-selected' : ''}`}
                   data-topic-value={opt.value}
@@ -172,16 +174,20 @@ const TOPIC_OPTIONS = [
         </div>
 
         <div class="form-field">
-          <label for="human_check">Anti-Spam Check: What is 3 + 4?</label>
+          <label for="human_check">Quick Verification: What is 3 + 4?</label>
           <input id="human_check" name="human_check" type="text" inputmode="numeric" required placeholder="7" class="form-input" />
         </div>
 
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
-          <button type="submit" class="btn btn--primary magnetic">Send Message →</button>
-          <span class="mono" style="font-size:0.68rem;color:var(--muted);">Honeypot + timing + check active</span>
+        <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <button type="submit" id="contact-submit-btn" class="btn btn--primary magnetic">
+            {SITE.contactFormEndpoint ? 'Send Message →' : 'Compose in Email App →'}
+          </button>
+          <button type="button" id="contact-copy-draft-btn" class="btn btn--ghost btn--sm">
+            Copy Formatted Inquiry
+          </button>
         </div>
 
-        <p id="contact-status" class="mono" role="status" aria-live="polite" style="margin:0;font-size:0.76rem;color:var(--accent);min-height:1.2em;"></p>
+        <p id="contact-status" class="mono contact-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>

@@ -16,6 +16,7 @@ npm install
 npm run dev      # Start local dev server (http://localhost:4321)
 npm run build    # Typecheck (astro check) + build static site to dist/
 npm run preview  # Preview the production static build locally
+npm run deploy   # Build + deploy static assets to Cloudflare Workers (jaydip.dev)
 ```
 
 ---
@@ -92,11 +93,14 @@ cp -R build/web ../public/flutter-demo
 
 ---
 
-## Static Hosting & Custom Domain Deployment
+## Deployment (Cloudflare Workers Static Assets · `jaydip.dev`)
 
-Builds to pure static HTML/CSS/JS in `dist/` and deploys free on **Cloudflare Pages**, **Vercel**, **Netlify**, or **GitHub Pages**:
+Configured in `wrangler.jsonc` and `public/_headers` to serve pure static output from `dist/` directly on **Cloudflare Workers Static Assets** bound to **`https://jaydip.dev`** and **`https://www.jaydip.dev`**:
 
-1. Update `site: 'https://your-domain.com'` in `astro.config.mjs`.
-2. Update `siteUrl` in `src/data/site.ts` and the `Sitemap:` URL in `public/robots.txt`.
-3. Optional: Set `contactFormEndpoint` in `src/data/site.ts` for silent form submissions (until set, the form validates spam protection and opens a prefilled email draft).
-4. Set `storePrivacyUrl` (and `externalUrl` for Cifro) in `src/data/products.ts` once your product sites are live.
+```bash
+npm run deploy
+```
+
+- `astro.config.mjs` and `src/data/site.ts` share the canonical `https://jaydip.dev` URL (used automatically by `src/pages/robots.txt.ts` and `@astrojs/sitemap`).
+- Optional: Set `contactFormEndpoint` in `src/data/site.ts` for silent form delivery (otherwise the form validates input, offers one-click **Copy Formatted Inquiry**, and opens a prefilled email draft).
+- Set `storePrivacyUrl` (and `externalUrl` for Cifro) in `src/data/products.ts` once your external product sites are live.

@@ -1,13 +1,22 @@
 import { THEMES } from '../data/site';
 import type { ShaderController } from './shader-bg';
 
-export function initHotReload(shader: ShaderController | null) {
+interface ViewTransitionLike {
+  ready: Promise<void>;
+  finished: Promise<void>;
+}
+
+type DocumentWithVT = Document & {
+  startViewTransition?: (cb: () => void) => ViewTransitionLike;
+};
+
+export function initHotReload(
+  shader: ShaderController | null,
+  showToast: (msg: string, durationMs?: number) => void,
+) {
   const fab = document.getElementById('hot-reload-fab');
   const wave = document.getElementById('hot-reload-wave');
-  const toast = document.getElementById('hot-reload-toast');
   const themeLabel = document.getElementById('hot-reload-theme-name');
-
-  let toastTimer = 0;
 
   const getCurrentIndex = () => {
     const cur = document.documentElement.dataset.theme || 'obsidian';
@@ -21,13 +30,13 @@ export function initHotReload(shader: ShaderController | null) {
   };
   syncLabel();
 
-  const applyTheme = (nextIndex: number, originX: number, originY: number) => {
+  const applyTheme = (nextIndex: number, originX: number, originY: number, silent = false) => {
     const t0 = performance.now();
-    const preset = THEMES[nextIndex % THEMES.length];
-    const scrollY = window.scrollY;
+    const preset = THEMES[((nextIndex % THEMES.length) + THEMES.length) % THEMES.length];
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const commit = () => {
+      const scrollY = window.scrollY;
       document.documentElement.dataset.theme = preset.id;
       try {
         localStorage.setItem('jp_theme', preset.id);
@@ -37,23 +46,74 @@ export function initHotReload(shader: ShaderController | null) {
       shader?.setTheme(preset.id);
       syncLabel();
       window.scrollTo({ top: scrollY, behavior: 'instant' as ScrollBehavior });
+      window.dispatchEvent(
+        new CustomEvent('theme:changed', {
+          detail: { themeId: preset.id, accentHex: preset.accentHex, bgHex: preset.bgHex },
+        }),
+      );
     };
 
-    if (!reduced && wave) {
-      const maxR = Math.hypot(
+    const maxR = Math.ceil(
+      Math.hypot(
         Math.max(originX, window.innerWidth - originX),
         Math.max(originY, window.innerHeight - originY),
-      );
+      ),
+    );
+
+    const docVT = document as DocumentWithVT;
+
+    if (!reduced && typeof docVT.startViewTransition === 'function') {
+      document.documentElement.classList.add('is-vt-hot-reload');
+      const vt = docVT.startViewTransition(() => {
+        commit();
+      });
+
+      vt.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${originX}px ${originY}px)`,
+                `circle(${maxR}px at ${originX}px ${originY}px)`,
+              ],
+            },
+            {
+              duration: 520,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)',
+            },
+          );
+
+          // Crisp leading-edge accent shockwave ring
+          if (wave) {
+            wave.style.background = `radial-gradient(circle, transparent 0%, transparent 94%, ${preset.accentHex} 98%, transparent 100%)`;
+            wave.style.opacity = '0.9';
+            wave.style.transition = 'none';
+            wave.style.clipPath = `circle(0px at ${originX}px ${originY}px)`;
+            void wave.offsetWidth;
+            wave.style.transition =
+              'clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease 320ms';
+            wave.style.clipPath = `circle(${maxR}px at ${originX}px ${originY}px)`;
+            wave.style.opacity = '0';
+          }
+        })
+        .catch(() => {});
+
+      vt.finished
+        .finally(() => {
+          document.documentElement.classList.remove('is-vt-hot-reload');
+        })
+        .catch(() => {});
+    } else if (!reduced && wave) {
       wave.style.setProperty('--rx', `${originX}px`);
       wave.style.setProperty('--ry', `${originY}px`);
       wave.style.background = `radial-gradient(circle, ${preset.accentHex}44 0%, ${preset.bgHex}ee 58%, ${preset.bgHex} 100%)`;
       wave.style.opacity = '1';
       wave.style.transition = 'none';
       wave.style.clipPath = `circle(0px at ${originX}px ${originY}px)`;
-      // Force single geometry commit for radial expansion
       void wave.offsetWidth;
       wave.style.transition = 'clip-path 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease 260ms';
-      wave.style.clipPath = `circle(${Math.ceil(maxR)}px at ${originX}px ${originY}px)`;
+      wave.style.clipPath = `circle(${maxR}px at ${originX}px ${originY}px)`;
 
       window.setTimeout(() => {
         commit();
@@ -63,12 +123,9 @@ export function initHotReload(shader: ShaderController | null) {
       commit();
     }
 
-    const elapsedMs = Math.max(4, Math.round(performance.now() - t0 + 9));
-    if (toast) {
-      toast.textContent = `⚡ Hot Reload in ${elapsedMs}ms · ${preset.code} (${preset.name})`;
-      toast.classList.add('is-shown');
-      window.clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(() => toast.classList.remove('is-shown'), 2600);
+    if (!silent) {
+      const elapsedMs = Math.max(4, Math.round(performance.now() - t0 + 9));
+      showToast(`⚡ Hot Reload in ${elapsedMs}ms · ${preset.code} (${preset.name})`, 2600);
     }
   };
 
@@ -86,9 +143,11 @@ export function initHotReload(shader: ShaderController | null) {
 
   return {
     triggerNext,
-    setThemeById(id: string) {
+    setThemeById(id: string, x?: number, y?: number) {
       const idx = THEMES.findIndex((t) => t.id === id);
-      if (idx >= 0) applyTheme(idx, window.innerWidth / 2, window.innerHeight / 2);
+      if (idx >= 0 && idx !== getCurrentIndex()) {
+        applyTheme(idx, x ?? window.innerWidth / 2, y ?? window.innerHeight / 2);
+      }
     },
   };
 }

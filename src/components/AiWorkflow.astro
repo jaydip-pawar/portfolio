@@ -20,19 +20,68 @@ import { formatInlineCode } from '../utils/format';
       </div>
     </div>
 
-    <div class="pipeline-grid">
-      {AI_WORKFLOW.stages.map((st) => (
-        <article class="pipeline-stage">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-            <span class="mono" style="font-size:0.8rem;font-weight:700;color:var(--accent);">STAGE {st.step}</span>
-            <span class={`tag ${st.owner === 'AI-Assisted' ? 'tag--amber' : 'tag--ok'}`}>{st.owner}</span>
-          </div>
-          <h3 class="h3" style="font-size:1.1rem;">{st.title}</h3>
-          <p style="margin:0;font-size:0.88rem;color:var(--ink-2);">{st.summary}</p>
-          <p style="margin:0;font-size:0.8rem;color:var(--muted);padding-top:0.45rem;border-top:1px solid var(--border);" set:html={formatInlineCode(st.concretePractice)} />
-          <div class="mono" style="font-size:0.7rem;color:var(--accent);">Output → {st.artifact}</div>
-        </article>
-      ))}
+    <!-- Interactive Signal Mode Bar -->
+    <div class="pipeline-controls" data-no-inspect="true">
+      <div class="pipeline-mode-group" role="group" aria-label="AI workflow trace simulation">
+        <button type="button" class="pipeline-mode-btn is-active" data-pipeline-mode="clean" aria-pressed="true">
+          ● Clean Release Trace
+        </button>
+        <button type="button" class="pipeline-mode-btn" data-pipeline-mode="flawed" aria-pressed="false">
+          ⚡ Simulate Flawed AI Draft
+        </button>
+      </div>
+      <div id="pipeline-live-status" class="mono pipeline-live-status" role="status" aria-live="polite">
+        Tracing 01 → 06 · Engineer owns architecture, audit &amp; release
+      </div>
+    </div>
+
+    <div id="pipeline-stage-wrap" class="pipeline-stage-wrap">
+      <!-- Visible Gutter Connectors & Traveling Pulse Layer (routed strictly through card gutters!) -->
+      <svg id="pipeline-bus-svg" class="pipeline-bus-svg" aria-hidden="true">
+        <defs>
+          <marker id="pipe-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent)" fill-opacity="0.72" />
+          </marker>
+          <marker id="pipe-arrow-warn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--warn)" />
+          </marker>
+        </defs>
+        <g id="pipeline-connectors"></g>
+        <path id="pipeline-bus-reject" class="pipeline-bus-reject" fill="none" marker-end="url(#pipe-arrow-warn)" />
+        <circle id="pipeline-packet-glow" class="pipeline-packet-glow" r="12" cx="-40" cy="-40" />
+        <circle id="pipeline-packet" class="pipeline-packet" r="5" cx="-40" cy="-40" />
+      </svg>
+
+      <div id="pipeline-grid" class="pipeline-grid">
+        {AI_WORKFLOW.stages.map((st, idx) => (
+          <article
+            class="pipeline-stage"
+            data-pipeline-idx={idx}
+            data-pipeline-owner={st.owner}
+          >
+            <div class="pipeline-stage__bar" aria-hidden="true">
+              <div class="pipeline-stage__bar-fill"></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+              <span class="mono pipeline-stage__step">
+                <span class="pipeline-stage__dot" aria-hidden="true"></span>
+                STAGE {st.step}
+              </span>
+              <span class={`tag ${st.owner === 'AI-Assisted' ? 'tag--amber' : 'tag--ok'}`}>{st.owner}</span>
+            </div>
+            <h3 class="h3" style="font-size:1.1rem;">{st.title}</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--ink-2);">{st.summary}</p>
+            <p style="margin:0;font-size:0.8rem;color:var(--muted);padding-top:0.45rem;border-top:1px solid var(--border);" set:html={formatInlineCode(st.concretePractice)} />
+            <div class="mono" style="font-size:0.7rem;color:var(--accent);">Output → {st.artifact}</div>
+
+            {idx === 3 && (
+              <div id="pipeline-gate-alert" class="pipeline-gate-alert mono" aria-hidden="true">
+                ⚠ Blocked: UI-isolate FFI leak → returned to Stage 03
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
     </div>
   </div>
 </section>

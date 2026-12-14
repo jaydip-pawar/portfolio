@@ -1,6 +1,8 @@
 ---
 import { ABOUT_STORY } from '../data/site';
 import { EDUCATION } from '../data/experience';
+
+const SENIOR_EDUCATION = EDUCATION.filter((ed) => !ed.degree.toLowerCase().includes('class 10'));
 ---
 
 <section id="about" class="section">
@@ -17,14 +19,19 @@ import { EDUCATION } from '../data/experience';
           ))}
         </div>
 
-        <div class="education-strip">
-          {EDUCATION.map((ed) => (
-            <div class="edu-item">
-              <div class="mono" style="font-size:0.69rem;color:var(--accent);">{ed.year} · {ed.score}</div>
-              <strong style="display:block;font-size:0.9rem;margin-top:0.2rem;">{ed.degree}</strong>
-              <span style="font-size:0.78rem;color:var(--muted);">{ed.institution}</span>
-            </div>
-          ))}
+        <div class="education-wrap">
+          <div class="mono" style="font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:0.65rem;">
+            EDUCATION
+          </div>
+          <div class="education-strip">
+            {SENIOR_EDUCATION.map((ed) => (
+              <article class="edu-item">
+                <span class="mono" style="font-size:0.69rem;color:var(--accent);font-weight:700;">{ed.year} · {ed.score}</span>
+                <strong style="display:block;font-size:1rem;line-height:1.25;color:var(--ink);">{ed.degree}</strong>
+                <span style="font-size:0.84rem;color:var(--ink-2);">{ed.institution}</span>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
 

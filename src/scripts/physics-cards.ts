@@ -1,10 +1,16 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FOUNDED_PRODUCTS, type ProductCaseStudy } from '../data/products';
 import { formatInlineCode } from '../utils/format';
+import { handleModalFocusTrap } from '../utils/focus-trap';
 
 type DeckLayout = 'grid' | 'fan' | 'stack';
 
-export function initPhysicsCards() {
+interface PhysicsCardsCallbacks {
+  showToast?: (msg: string) => void;
+  onSponsorClick?: (appName: string) => void;
+}
+
+export function initPhysicsCards(cb: PhysicsCardsCallbacks = {}) {
   const deck = document.getElementById('products-deck');
   const cards = Array.from(document.querySelectorAll<HTMLElement>('.product-card'));
   const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-deck-mode]'));
@@ -105,8 +111,7 @@ export function initPhysicsCards() {
     });
   });
 
-  // Rock-solid, scroll-safe 3D Tilt + Horizontal Swipe/Throw Physics
-  // NEVER traps vertical mobile scroll and NEVER gets stuck on Windows mouse drag!
+  // Scroll-safe 3D Tilt + Horizontal Swipe/Throw Physics with continuous 2nd-card rise
   cards.forEach((card, idx) => {
     let tracking = false;
     let dragging = false;
@@ -147,7 +152,7 @@ export function initPhysicsCards() {
 
     card.addEventListener('pointerdown', (e) => {
       if (layout === 'grid' || reduced || isCycling) return;
-      if (layout === 'stack' && order[0] !== idx) return; // Only drag top card in stack
+      if (layout === 'stack' && order[0] !== idx) return;
       if ((e.target as HTMLElement).closest('a, button')) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
 
@@ -167,7 +172,6 @@ export function initPhysicsCards() {
       (e) => {
         if (reduced || document.documentElement.dataset.mode === 'recruiter') return;
 
-        // Glint + 3D tilt for desktop fine pointer in grid mode
         if (!tracking && !dragging) {
           if (!finePointer) return;
           const r = card.getBoundingClientRect();
@@ -187,7 +191,6 @@ export function initPhysicsCards() {
         dx = e.clientX - startX;
         dy = e.clientY - startY;
 
-        // Gesture intent check: if vertical movement wins, abort immediately so mobile scrolling NEVER locks!
         if (!dragging) {
           const dist = Math.hypot(dx, dy);
           if (dist < 8) return;
@@ -209,6 +212,19 @@ export function initPhysicsCards() {
         card.style.transition = 'none';
         const clampedY = Math.max(-28, Math.min(28, dy * 0.22));
         card.style.transform = `translate3d(${dx}px, ${clampedY.toFixed(1)}px, 0) rotate(${(dx * 0.042).toFixed(2)}deg)`;
+
+        // Continuously rise & straighten the 2nd card beneath the top card as the user drags
+        if (layout === 'stack' && order.length > 1) {
+          const secondCard = cards[order[1]];
+          if (secondCard) {
+            const prog = Math.min(1, Math.abs(dx) / 140);
+            const y2 = 16 * (1 - prog);
+            const s2 = 0.96 + 0.04 * prog;
+            const r2 = 1.8 * (1 - prog);
+            secondCard.style.transition = 'none';
+            secondCard.style.transform = `translate3d(0, ${y2.toFixed(1)}px, 0) scale(${s2.toFixed(3)}) rotate(${r2.toFixed(2)}deg)`;
+          }
+        }
       },
       { passive: true },
     );
@@ -226,7 +242,19 @@ export function initPhysicsCards() {
     window.addEventListener('blur', abortOrRelease);
   });
 
-  // Shared-Element Case Study Modal
+  // Shared-Element Case Study Modal with Shareable Deep Links + Sponsor CTA
+  let activeCaseId: string | null = null;
+  let lastSourceCard: HTMLElement | undefined;
+
+  const setUrlCaseParam = (productId: string | null) => {
+    try {
+      const url = new URL(window.location.href);
+      if (productId) url.searchParams.set('case', productId);
+      else url.searchParams.delete('case');
+      window.history.replaceState({}, '', url.toString());
+    } catch {}
+  };
+
   const renderCaseStudy = (p: ProductCaseStudy) => {
     if (!modalBody) return;
     const escAttr = (val: string) => val.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -252,8 +280,8 @@ export function initPhysicsCards() {
       : '';
 
     const storeActionHtml = p.storePrivacyUrl
-      ? `<a class="btn btn--primary btn--sm" href="${p.storePrivacyUrl}" target="_blank" rel="noopener noreferrer">Store &amp; Privacy Page ↗</a>`
-      : `<button type="button" class="btn btn--primary btn--sm" data-dev-toast="${escAttr(p.storePrivacyToast)}">Store &amp; Privacy Page</button>`;
+      ? `<a class="btn btn--sm" href="${p.storePrivacyUrl}" target="_blank" rel="noopener noreferrer">Store &amp; Privacy Page ↗</a>`
+      : `<button type="button" class="btn btn--sm" data-dev-toast="${escAttr(p.storePrivacyToast)}">Store &amp; Privacy Page</button>`;
 
     const siteActionHtml = p.externalUrl
       ? `<a class="btn btn--ghost btn--sm" href="${p.externalUrl}" target="_blank" rel="noopener noreferrer">Visit ${p.name} Site ↗</a>`
@@ -317,19 +345,42 @@ export function initPhysicsCards() {
           ${p.privacyHighlights.map((h) => `<li>${formatInlineCode(h)}</li>`).join('')}
         </ul>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+        <button type="button" class="btn btn--primary btn--sm" data-modal-sponsor="${escAttr(p.name)}">
+          Sponsor ${p.name} →
+        </button>
         ${storeActionHtml}
         ${siteActionHtml}
+        <button type="button" class="btn btn--ghost btn--sm" id="copy-case-link-btn">
+          Copy Shareable Link
+        </button>
       </div>
     `;
+
+    modalBody.querySelector<HTMLButtonElement>('#copy-case-link-btn')?.addEventListener('click', async () => {
+      try {
+        const shareUrl = `${window.location.origin}${window.location.pathname}?case=${p.id}`;
+        await navigator.clipboard.writeText(shareUrl);
+        cb.showToast?.(`Copied shareable link for ${p.name} case study ✓`);
+      } catch {}
+    });
+
+    modalBody.querySelector<HTMLButtonElement>('[data-modal-sponsor]')?.addEventListener('click', () => {
+      closeCaseStudy(true);
+      cb.onSponsorClick?.(p.name);
+    });
   };
 
   let lastTrigger: HTMLElement | null = null;
+  let isClosing = false;
 
   const openCaseStudy = (productId: string, sourceCard?: HTMLElement) => {
     const product = FOUNDED_PRODUCTS.find((p) => p.id === productId);
     if (!product || !modalBackdrop || !modalBox) return;
 
+    activeCaseId = product.id;
+    lastSourceCard = sourceCard;
+    setUrlCaseParam(product.id);
     window.dispatchEvent(new CustomEvent('inspector:clear', { detail: { duration: 450 } }));
     lastTrigger = document.activeElement as HTMLElement | null;
     renderCaseStudy(product);
@@ -362,13 +413,38 @@ export function initPhysicsCards() {
     closeModalBtn?.focus();
   };
 
-  const closeCaseStudy = () => {
-    if (!modalBackdrop) return;
+  const closeCaseStudy = (immediate = false) => {
+    if (!modalBackdrop || !modalBox || !modalBackdrop.classList.contains('is-open') || isClosing) return;
     window.dispatchEvent(new CustomEvent('inspector:clear', { detail: { duration: 250 } }));
-    modalBackdrop.classList.remove('is-open');
-    modalBackdrop.setAttribute('aria-hidden', 'true');
-    window.dispatchEvent(new CustomEvent('modal:unlock'));
-    lastTrigger?.focus();
+    setUrlCaseParam(null);
+    activeCaseId = null;
+
+    const finalize = () => {
+      isClosing = false;
+      modalBox.style.transition = '';
+      modalBox.style.transform = '';
+      modalBox.style.opacity = '';
+      modalBackdrop.classList.remove('is-open');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+      window.dispatchEvent(new CustomEvent('modal:unlock'));
+      lastTrigger?.focus();
+    };
+
+    if (!immediate && !reduced && lastSourceCard && document.body.contains(lastSourceCard)) {
+      isClosing = true;
+      const to = lastSourceCard.getBoundingClientRect();
+      const from = modalBox.getBoundingClientRect();
+      const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+      const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+      const sx = Math.max(0.45, to.width / Math.max(from.width, 1));
+      const sy = Math.max(0.45, to.height / Math.max(from.height, 1));
+      modalBox.style.transition = 'transform 240ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease';
+      modalBox.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+      modalBox.style.opacity = '0';
+      window.setTimeout(finalize, 230);
+    } else {
+      finalize();
+    }
   };
 
   document.querySelectorAll<HTMLElement>('[data-open-case]').forEach((btn) => {
@@ -379,9 +455,9 @@ export function initPhysicsCards() {
     });
   });
 
-  closeModalBtn?.addEventListener('click', closeCaseStudy);
+  closeModalBtn?.addEventListener('click', () => closeCaseStudy(false));
   modalBackdrop?.addEventListener('click', (e) => {
-    if (e.target === modalBackdrop) closeCaseStudy();
+    if (e.target === modalBackdrop) closeCaseStudy(false);
   });
   modalBackdrop?.addEventListener(
     'wheel',
@@ -395,11 +471,27 @@ export function initPhysicsCards() {
     { passive: false },
   );
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modalBackdrop?.classList.contains('is-open')) {
-      closeCaseStudy();
+    if (!modalBackdrop?.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      closeCaseStudy(false);
+      return;
     }
+    handleModalFocusTrap(e, modalBox);
   });
 
   applyDeckTransforms(false);
-  return { openCaseStudy };
+
+  // Auto-open shareable case study URL (?case=cifro or ?case=payspeak)
+  try {
+    const initialCase = new URLSearchParams(window.location.search).get('case');
+    if (
+      initialCase &&
+      (initialCase === 'cifro' || initialCase === 'payspeak') &&
+      document.documentElement.dataset.mode !== 'recruiter'
+    ) {
+      window.setTimeout(() => openCaseStudy(initialCase), 140);
+    }
+  } catch {}
+
+  return { openCaseStudy, getActiveCaseId: () => activeCaseId };
 }

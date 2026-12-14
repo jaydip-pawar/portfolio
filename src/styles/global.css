@@ -446,6 +446,19 @@ html[data-dev-grid='true'] [data-widget] {
 .hero-animate--d2 { animation-delay: 120ms; }
 .hero-animate--d3 { animation-delay: 180ms; }
 
+/* View Transitions API True Pixel-Wipe Hot Reload */
+html.is-vt-hot-reload::view-transition-old(root),
+html.is-vt-hot-reload::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.is-vt-hot-reload::view-transition-old(root) {
+  z-index: 1;
+}
+html.is-vt-hot-reload::view-transition-new(root) {
+  z-index: 9999;
+}
+
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -455,6 +468,14 @@ html[data-dev-grid='true'] [data-widget] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .pipeline-stage {
+    opacity: 1 !important;
+    transform: none !important;
   }
   #shader-bg,
   .inspector-cursor,
@@ -469,6 +490,7 @@ html[data-dev-grid='true'] [data-widget] {
   header,
   footer,
   .interactive-only,
+  .no-print,
   #shader-bg,
   .bg-blueprint-grid,
   .dev-grid-overlay {

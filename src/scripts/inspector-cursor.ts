@@ -49,7 +49,14 @@ export function initInspectorCursor() {
   let activeMagnet: HTMLElement | null = null;
   let suppressBoxUntil = 0;
   let rafId = 0;
+  let cachedAccent =
+    getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#1AD2FF';
   const trail: TrailPoint[] = [];
+
+  window.addEventListener('theme:changed', () => {
+    cachedAccent =
+      getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#1AD2FF';
+  });
 
   const isModalOpen = () =>
     Boolean(document.querySelector('.case-modal-backdrop.is-open, .overlay-modal.is-open'));
@@ -152,14 +159,13 @@ export function initInspectorCursor() {
     if (ctx) {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       if (trail.length > 1) {
-        const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#1AD2FF';
         for (let i = 1; i < trail.length; i++) {
           const p0 = trail[i - 1];
           const p1 = trail[i];
           ctx.beginPath();
           ctx.moveTo(p0.x, p0.y);
           ctx.lineTo(p1.x, p1.y);
-          ctx.strokeStyle = accent;
+          ctx.strokeStyle = cachedAccent;
           ctx.globalAlpha = Math.max(0, p1.life * 0.42);
           ctx.lineWidth = Math.max(1, p1.life * 2.8);
           ctx.lineCap = 'round';
@@ -207,6 +213,13 @@ export function initInspectorCursor() {
       }
 
       const target = e.target as HTMLElement | null;
+      if (target?.tagName === 'IFRAME' || target?.closest('.flutter-iframe-wrap.is-mounted')) {
+        visible = false;
+        root.classList.remove('is-visible');
+        clearBox();
+        resetMagnet();
+        return;
+      }
       const isDraggingButton = e.buttons !== 0;
       const inCooldown = performance.now() < suppressBoxUntil;
       const modalActive = isModalOpen();

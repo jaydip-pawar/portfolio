@@ -2,6 +2,7 @@
 import { EXPLODED_ARCHITECTURE } from '../data/architecture';
 import { formatInlineCode } from '../utils/format';
 const initial = EXPLODED_ARCHITECTURE.layers[0]; // Start cleanly on Layer 05 Presentation
+const STEP_BUDGETS = ['+0.4ms', '+1.1ms', '+0.3ms', '+2.8ms', '+1.2ms'];
 ---
 
 <section id="architecture" class="section">
@@ -18,63 +19,82 @@ const initial = EXPLODED_ARCHITECTURE.layers[0]; // Start cleanly on Layer 05 Pr
 
     <div class="arch-layout">
       <!-- 3D Isometric Pull-Apart Stack -->
-      <div class="arch-stage" data-widget="ArchitectureBlueprint">
-        <div class="arch-stack" role="group" aria-label="5-layer mobile architecture stack">
-          <svg class="arch-pulse-svg" viewBox="0 0 400 400" aria-hidden="true">
-            <line x1="200" y1="36" x2="200" y2="364" stroke="var(--accent)" stroke-opacity="0.32" stroke-dasharray="4 5" stroke-width="1.5" />
-            <circle id="arch-pulse-1" cx="200" cy="48" r="5" fill="var(--accent)" />
-            <circle id="arch-pulse-2" cx="200" cy="340" r="4" fill="var(--accent-2)" />
-          </svg>
-
-          {EXPLODED_ARCHITECTURE.layers.map((layer) => (
-            <button
-              type="button"
-              class={`arch-slab ${layer.id === initial.id ? 'is-selected' : ''}`}
-              data-layer-id={layer.id}
-              aria-pressed={layer.id === initial.id ? 'true' : 'false'}
-              style={`--slab-accent: ${layer.accent};`}
-            >
-              <div class="arch-slab__tier">{layer.tier}</div>
-              <div class="arch-slab__title">{layer.title}</div>
-            </button>
-          ))}
+      <div id="arch-stage" class="arch-stage" data-widget="ArchitectureBlueprint">
+        <div class="arch-stage-hint mono" aria-hidden="true">
+          Click any layer · Drag to orbit · Trace live frame budget
         </div>
 
-        <div class="arch-controls">
-          <label for="arch-explode-slider">Explode Depth</label>
+        <!-- Data Spine sits cleanly BEHIND the 3D slabs (never drawn over card text!) -->
+        <svg class="arch-pulse-svg" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <line x1="200" y1="115" x2="200" y2="405" stroke="var(--accent)" stroke-opacity="0.28" stroke-dasharray="4 6" stroke-width="1.5" />
+          <circle id="arch-pulse-glow" cx="200" cy="122" r="14" fill="var(--accent)" fill-opacity="0.28" />
+          <circle id="arch-pulse-1" cx="200" cy="122" r="5" fill="var(--accent)" />
+          <circle id="arch-pulse-2" cx="200" cy="398" r="4" fill="var(--accent-2)" />
+        </svg>
+
+        <div id="arch-stack" class="arch-stack" role="group" aria-label="5-layer mobile architecture stack">
+          <div id="arch-stack-rig" class="arch-stack-rig">
+            {EXPLODED_ARCHITECTURE.layers.map((layer) => (
+              <button
+                type="button"
+                class={`arch-slab ${layer.id === initial.id ? 'is-selected' : ''}`}
+                data-layer-id={layer.id}
+                aria-pressed={layer.id === initial.id ? 'true' : 'false'}
+                style={`--slab-accent: ${layer.accent};`}
+              >
+                <div class="arch-slab__tier">{layer.tier}</div>
+                <div class="arch-slab__title">{layer.title}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="arch-controls" data-no-inspect="true">
+          <label for="arch-explode-slider">Explode</label>
           <input id="arch-explode-slider" type="range" min="0" max="100" value="68" />
           <span id="arch-explode-pct" style="color:var(--accent);min-width:3ch;text-align:right;">68%</span>
+          <button type="button" id="arch-trace-btn" class="arch-trace-btn" title="Trace a user intent down through all 5 layers and back to a 60 FPS frame">
+            ⚡ Trace
+          </button>
         </div>
       </div>
 
       <!-- Layer Inspector Details -->
-      <aside class="arch-inspector" aria-live="polite">
-        <div id="arch-insp-tier" class="mono" style={`font-size:0.74rem;font-weight:700;color:${initial.accent};`}>
-          {initial.tier}
-        </div>
-        <h3 id="arch-insp-title" class="h3">{initial.title}</h3>
-        <p id="arch-insp-sub" style="margin:0;font-size:0.9rem;color:var(--muted);" set:html={formatInlineCode(initial.subtitle)} />
-        <p id="arch-insp-note" style="margin:0;font-size:0.93rem;color:var(--ink-2);line-height:1.6;" set:html={formatInlineCode(initial.engineeringNote)} />
+      <aside id="arch-inspector" class="arch-inspector" aria-live="polite">
+        <div id="arch-insp-body" class="arch-insp-body">
+          <div id="arch-insp-tier" class="mono" style={`font-size:0.74rem;font-weight:700;color:${initial.accent};`}>
+            {initial.tier}
+          </div>
+          <h3 id="arch-insp-title" class="h3">{initial.title}</h3>
+          <p id="arch-insp-sub" style="margin:0;font-size:0.9rem;color:var(--muted);" set:html={formatInlineCode(initial.subtitle)} />
+          <p id="arch-insp-note" style="margin:0;font-size:0.93rem;color:var(--ink-2);line-height:1.6;" set:html={formatInlineCode(initial.engineeringNote)} />
 
-        <div>
-          <div class="mono" style="font-size:0.68rem;color:var(--muted);margin-bottom:0.45rem;">CORE TOOLS &amp; PATTERNS</div>
-          <div id="arch-insp-chips" style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-            {initial.components.map((c) => <span class="tag">{c}</span>)}
+          <div>
+            <div class="mono" style="font-size:0.68rem;color:var(--muted);margin-bottom:0.45rem;">CORE TOOLS &amp; PATTERNS</div>
+            <div id="arch-insp-chips" style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              {initial.components.map((c) => <span class="tag">{c}</span>)}
+            </div>
+          </div>
+
+          <div style="padding-top:0.75rem;border-top:1px solid var(--border);">
+            <div class="mono" style="font-size:0.68rem;color:var(--muted);margin-bottom:0.4rem;">ENGINEERING PRINCIPLES</div>
+            <ul id="arch-insp-principles" style="margin:0;padding-left:1.15rem;display:grid;gap:0.35rem;font-size:0.86rem;color:var(--ink-2);">
+              {initial.principles.map((pr) => <li>{pr}</li>)}
+            </ul>
           </div>
         </div>
 
-        <div style="padding-top:0.75rem;border-top:1px solid var(--border);">
-          <div class="mono" style="font-size:0.68rem;color:var(--muted);margin-bottom:0.4rem;">ENGINEERING PRINCIPLES</div>
-          <ul id="arch-insp-principles" style="margin:0;padding-left:1.15rem;display:grid;gap:0.35rem;font-size:0.86rem;color:var(--ink-2);">
-            {initial.principles.map((pr) => <li>{pr}</li>)}
-          </ul>
-        </div>
-
-        <div style="padding-top:0.75rem;border-top:1px solid var(--border);">
-          <div class="mono" style="font-size:0.68rem;color:var(--muted);margin-bottom:0.45rem;">REQUEST-TO-FRAME DATA FLOW</div>
-          <ol style="margin:0;padding-left:1.15rem;display:grid;gap:0.28rem;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-2);">
-            {EXPLODED_ARCHITECTURE.pulseFlow.map((step) => (
-              <li>{step}</li>
+        <div class="arch-flow-section" style="padding-top:0.75rem;border-top:1px solid var(--border);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.45rem;">
+            <span class="mono" style="font-size:0.68rem;color:var(--muted);">REQUEST-TO-FRAME DATA FLOW</span>
+            <span id="arch-budget-badge" class="mono arch-budget-badge">5.8ms / 16.6ms ✓</span>
+          </div>
+          <ol id="arch-flow-list" class="arch-flow-list">
+            {EXPLODED_ARCHITECTURE.pulseFlow.map((step, i) => (
+              <li class="arch-flow-step" data-flow-idx={i}>
+                <span>{step}</span>
+                <span class="arch-flow-delta">{STEP_BUDGETS[i] || '+0.5ms'}</span>
+              </li>
             ))}
           </ol>
         </div>

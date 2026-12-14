@@ -3,6 +3,8 @@ import { SITE } from '../data/site';
 import { EDUCATION, ENTERPRISE_CONTRIBUTIONS, EXPERIENCE_TIMELINE } from '../data/experience';
 import { FOUNDED_PRODUCTS, OPEN_SOURCE_WORK, OTHER_PERSONAL_APPS, SHIVMUDRA_PROJECT } from '../data/products';
 import { SKILL_GROUPS, SKILL_NODES } from '../data/skills';
+
+const SENIOR_EDUCATION = EDUCATION.filter((e) => !e.degree.toLowerCase().includes('class 10'));
 ---
 
 <section id="recruiter-view" class="recruiter-shell" aria-label="Recruiter Mode calm one-page dossier">
@@ -10,7 +12,7 @@ import { SKILL_GROUPS, SKILL_NODES } from '../data/skills';
     <div class="recruiter-paper">
       <div id="rec-summary" style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:1rem;padding-bottom:1.25rem;border-bottom:2px solid #101318;">
         <div>
-          <div class="mono" style="font-size:0.72rem;color:#0047db;font-weight:700;letter-spacing:0.08em;">
+          <div class="mono no-print" style="font-size:0.72rem;color:#0047db;font-weight:700;letter-spacing:0.08em;">
             RECRUITER MODE · ZERO ANIMATION · ONE-PAGE SUMMARY
           </div>
           <h1 style="margin:0.35rem 0 0.25rem;font-size:clamp(1.75rem,3.5vw,2.45rem);line-height:1.1;">
@@ -20,16 +22,18 @@ import { SKILL_GROUPS, SKILL_NODES } from '../data/skills';
             {SITE.resumeTitle} · Founder, Cifro &amp; PaySpeak
           </p>
           <p class="mono" style="margin:0.45rem 0 0;font-size:0.78rem;color:#545e6e;">
-            {SITE.locationPublic} · <a href={`mailto:${SITE.email}`} style="color:#0047db;">{SITE.email}</a> ·
-            <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" style="color:#0047db;">LinkedIn</a> ·
-            <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" style="color:#0047db;">GitHub</a>
+            {SITE.locationPublic} · <a href={`mailto:${SITE.email}`} style="color:#0047db;text-decoration:underline;">{SITE.email}</a> ·
+            <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" style="color:#0047db;text-decoration:underline;">LinkedIn ↗</a> ·
+            <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" style="color:#0047db;text-decoration:underline;">GitHub ↗</a>
           </p>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        <div class="no-print" style="display:flex;flex-wrap:wrap;gap:0.5rem;">
           <a href={SITE.links.resumePdf} target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
             Download Resume (PDF)
           </a>
+          <button type="button" class="btn btn--sm" data-copy-email>Copy Email</button>
+          <button type="button" class="btn btn--sm" data-copy-recruiter-link>Copy Share Link</button>
           <button type="button" class="btn btn--sm" onclick="window.print()">Print Page</button>
           <button type="button" class="btn btn--sm" data-recruiter-toggle>
             <span class="recruiter-btn-label">Exit Recruiter Mode</span>
@@ -80,11 +84,19 @@ import { SKILL_GROUPS, SKILL_NODES } from '../data/skills';
         <div style="display:grid;gap:0.75rem;font-size:0.91rem;color:#2b323d;">
           {FOUNDED_PRODUCTS.map((p) => (
             <div>
-              <strong>{p.name}</strong> ({p.status} · <code>{p.packageId}</code>) — {p.summary}
+              <strong>{p.name}</strong> ({p.status} · <code>{p.packageId}</code>) — {p.summary}{' '}
+              {p.externalUrl && (
+                <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" style="color:#0047db;text-decoration:underline;font-family:var(--font-mono);font-size:0.8rem;">
+                  {p.externalUrl.replace('https://', '')} ↗
+                </a>
+              )}
             </div>
           ))}
           <div>
-            <strong>{SHIVMUDRA_PROJECT.nameEn}</strong> ({SHIVMUDRA_PROJECT.status}) — Bilingual Flutter Web membership, custom Devanagari keyboard, atomic district ID minting, and public QR verification portal.
+            <strong>{SHIVMUDRA_PROJECT.nameEn}</strong> ({SHIVMUDRA_PROJECT.status}) — Bilingual Flutter Web membership, custom Devanagari keyboard, atomic district ID minting, and public QR verification portal.{' '}
+            <a href={SHIVMUDRA_PROJECT.liveUrl} target="_blank" rel="noopener noreferrer" style="color:#0047db;text-decoration:underline;font-family:var(--font-mono);font-size:0.8rem;">
+              marathashivmudra.in ↗
+            </a>
           </div>
           {OTHER_PERSONAL_APPS.map((app) => (
             <div>
@@ -92,8 +104,16 @@ import { SKILL_GROUPS, SKILL_NODES } from '../data/skills';
             </div>
           ))}
           <div>
-            <strong>Open Source (pub.dev &amp; GitHub):</strong>{' '}
-            {OPEN_SOURCE_WORK.map((o) => `${o.name} (${o.badge})`).join(' · ')}
+            <strong>Open Source (pub.dev &amp; Wing-Works GitHub):</strong>{' '}
+            {OPEN_SOURCE_WORK.map((o, idx) => (
+              <>
+                {idx > 0 && ' · '}
+                <a href={o.primaryUrl} target="_blank" rel="noopener noreferrer" style="color:#0047db;text-decoration:underline;">
+                  {o.name}
+                </a>{' '}
+                <span style="color:#545e6e;font-size:0.82rem;">({o.badge})</span>
+              </>
+            ))}
           </div>
         </div>
       </div>
@@ -117,7 +137,7 @@ import { SKILL_GROUPS, SKILL_NODES } from '../data/skills';
           Education
         </h2>
         <div style="display:flex;flex-wrap:wrap;gap:0.65rem 1.8rem;font-size:0.89rem;color:#2b323d;">
-          {EDUCATION.map((e) => (
+          {SENIOR_EDUCATION.map((e) => (
             <div><strong>{e.degree}</strong> — {e.institution} ({e.year}, {e.score})</div>
           ))}
         </div>

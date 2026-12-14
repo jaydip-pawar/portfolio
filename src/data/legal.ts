@@ -40,7 +40,7 @@ export const LEGAL_APPS: Record<'cifro' | 'payspeak', AppLegalSpec> = {
     websiteUrl: '',
     hasAccounts: false,
     hasAds: false,
-    lastUpdated: 'December 14, 2026 (Code-Audited Draft — Pending Author Sign-Off)',
+    lastUpdated: 'December 14, 2026',
     overviewSummary:
       'Cifro is an offline-first encrypted photo, video, and document vault built with Flutter and a native Rust cryptography SDK (Argon2id + XChaCha20-Poly1305). Protected files are sealed in `.cifro` containers and decrypted strictly in memory for viewing or streaming, with optional on-device AI organization and optional Bring-Your-Own-Storage (S3/R2/B2/MinIO) encrypted sync.',
     keyCapabilities: [
@@ -195,7 +195,7 @@ export const LEGAL_APPS: Record<'cifro' | 'payspeak', AppLegalSpec> = {
     websiteUrl: 'https://payspeak.in',
     hasAccounts: false,
     hasAds: true,
-    lastUpdated: 'December 14, 2026 (Code-Audited Draft — Pending Author Sign-Off)',
+    lastUpdated: 'December 14, 2026',
     overviewSummary:
       'PaySpeak converts an Android phone into a portable UPI and Bank SMS voice soundbox with a private on-device payment ledger. Payment parsing, fraud/spam filtering, and voice announcements across 7 Indian languages run 100% locally via quantized ONNX neural models — with optional zero-PII Shop Team live relay, voluntary rewarded ads (Free tier), and Google Play Billing (PaySpeak Pro).',
     keyCapabilities: [
@@ -211,7 +211,7 @@ export const LEGAL_APPS: Record<'cifro' | 'payspeak', AppLegalSpec> = {
         purpose: 'Read incoming UPI/payment app notifications on-device to detect and announce verified received/sent payments with 0ms latency.',
       },
       {
-        name: 'RECEIVE_SMS (Optional fallback — Play review note below)',
+        name: 'RECEIVE_SMS (Optional fallback)',
         purpose: 'Optional fallback to detect Bank SMS payment credits/debits when a UPI app notification does not fire. PaySpeak NEVER requests `READ_SMS` (inbox history) or `SEND_SMS`.',
       },
       {

@@ -1,4 +1,5 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SITE } from '../data/site';
 
 type DeviceForm = 'phone' | 'tablet' | 'desktop' | 'browser';
 
@@ -62,19 +63,22 @@ const FORM_COPY: Record<
   browser: {
     counter: '04 / 04 · BROWSER',
     chromeTitle: 'Web Production · Chrome / Safari',
-    url: 'https://jaydip.dev',
+    url: SITE.siteUrl,
     kicker: 'WEB TARGET · FLUTTER WEB & STATIC EDGE',
     headline: 'Responsive Browser Viewport',
     sub: 'Deep-linked routing, responsive grids, PWA capabilities, and fast edge delivery across every viewport.',
     s1k: 'Delivery',
-    s1v: 'PWA + Edge',
-    s2k: 'Performance',
-    s2v: 'Lighthouse 100',
+    s1v: 'Static Edge + PWA',
+    s2k: 'Runtime',
+    s2v: 'Zero-Bloat DOM',
     inspectorTag: 'WebViewportShell',
   },
 };
 
-export function initMorphingDevice(scrollToY?: (y: number) => void) {
+export function initMorphingDevice(
+  scrollToY?: (y: number) => void,
+  onFlutterThemeChange?: (themeId: string) => void,
+) {
   const runway = document.getElementById('morph-runway');
   const chassis = document.getElementById('morph-device-chassis');
   const stepBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-morph-step]'));
@@ -91,12 +95,61 @@ export function initMorphingDevice(scrollToY?: (y: number) => void) {
   const s2v = document.getElementById('device-stat2-v');
   const counterEl = document.getElementById('morph-stage-counter');
   const progressFill = document.getElementById('morph-progress-fill');
+  const dimW = document.getElementById('device-dim-w');
+  const dimH = document.getElementById('device-dim-h');
+  const cadBadge = document.getElementById('device-cad-badge');
+  const resizeHandle = document.getElementById('device-resize-handle');
 
   let activeForm: DeviceForm = 'phone';
   let manualLockUntil = 0;
+  let flutterIframe: HTMLIFrameElement | null = null;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const setForm = (form: DeviceForm, progressPct?: number) => {
+  const postSyncToFlutter = () => {
+    if (!flutterIframe?.contentWindow) return;
+    const theme = document.documentElement.dataset.theme || 'obsidian';
+    try {
+      flutterIframe.contentWindow.postMessage(
+        { type: 'jp:sync', theme, form: activeForm },
+        window.location.origin,
+      );
+    } catch {}
+  };
+
+  window.addEventListener('theme:changed', () => {
+    postSyncToFlutter();
+  });
+
+  window.addEventListener('message', (e) => {
+    if (e.origin !== window.location.origin) return;
+    const data = e.data as { type?: string; theme?: string } | null;
+    if (!data || typeof data !== 'object') return;
+    if (data.type === 'jp:flutter-ready') {
+      const loader = document.getElementById('flutter-boot-loader');
+      loader?.classList.add('is-hidden');
+      postSyncToFlutter();
+    } else if (data.type === 'jp:flutter-theme' && data.theme && onFlutterThemeChange) {
+      onFlutterThemeChange(data.theme);
+    }
+  });
+
+  // Live CAD Blueprint Dimension Readout via ResizeObserver
+  const updateDimensions = () => {
+    const r = chassis.getBoundingClientRect();
+    const w = Math.round(r.width);
+    const h = Math.round(r.height);
+    if (w === 0 || h === 0) return;
+    if (dimW) dimW.textContent = `← ${w}px →`;
+    if (dimH) dimH.textContent = `↕ ${h}px`;
+    if (cadBadge) cadBadge.textContent = `${w} × ${h}px`;
+  };
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(updateDimensions);
+    ro.observe(chassis);
+  }
+  updateDimensions();
+
+  const setForm = (form: DeviceForm, progressPct?: number, skipScaleBounce = false) => {
     const idx = FORMS.indexOf(form);
     if (progressFill) {
       const pct = progressPct !== undefined ? progressPct : ((idx + 1) / FORMS.length) * 100;
@@ -127,20 +180,21 @@ export function initMorphingDevice(scrollToY?: (y: number) => void) {
       btn.setAttribute('aria-pressed', String(match));
     });
 
-    if (!reduced) {
+    postSyncToFlutter();
+
+    if (!reduced && !skipScaleBounce) {
       chassis.animate(
         [
-          { transform: 'scale(0.978)' },
+          { transform: 'scale(0.98)' },
           { transform: 'scale(1.012)' },
           { transform: 'scale(1)' },
         ],
-        { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+        { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
       );
     }
   };
 
   let runwayTrigger: ScrollTrigger | null = null;
-  // Center progress points inside each of the 4 bands: [0..0.20), [0.20..0.46), [0.46..0.72), [0.72..1.0]
   const TARGET_PROGRESS: Record<DeviceForm, number> = {
     phone: 0.08,
     tablet: 0.33,
@@ -152,8 +206,7 @@ export function initMorphingDevice(scrollToY?: (y: number) => void) {
     btn.addEventListener('click', () => {
       const target = btn.dataset.morphStep as DeviceForm;
       if (!FORMS.includes(target)) return;
-
-      // Update immediately for instant feedback and briefly guard while smooth scroll travels to the target band
+      chassis.style.width = '';
       manualLockUntil = performance.now() + 900;
       const pct = TARGET_PROGRESS[target] * 100;
       setForm(target, pct);
@@ -166,17 +219,71 @@ export function initMorphingDevice(scrollToY?: (y: number) => void) {
     });
   });
 
+  // Tactile Right-Bezel Drag Resize (Desktop + Touch)
+  if (resizeHandle) {
+    let draggingBezel = false;
+    let startX = 0;
+    let startW = 0;
+    let maxW = 640;
+
+    const finishBezelDrag = () => {
+      if (!draggingBezel) return;
+      draggingBezel = false;
+      chassis.classList.remove('is-resizing');
+      const curW = chassis.getBoundingClientRect().width;
+      const snapped: DeviceForm =
+        curW < 365 ? 'phone' : curW < 525 ? 'tablet' : curW < 610 ? 'desktop' : 'browser';
+      chassis.style.width = '';
+      manualLockUntil = performance.now() + 1400;
+      setForm(snapped, TARGET_PROGRESS[snapped] * 100, false);
+      if (runwayTrigger) {
+        const destY = runwayTrigger.start + (runwayTrigger.end - runwayTrigger.start) * TARGET_PROGRESS[snapped];
+        if (scrollToY) scrollToY(destY);
+      }
+    };
+
+    resizeHandle.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      draggingBezel = true;
+      startX = e.clientX;
+      startW = chassis.getBoundingClientRect().width;
+      const stageRect = document.getElementById('morph-stage')?.getBoundingClientRect();
+      maxW = stageRect ? Math.min(640, stageRect.width - 36) : 640;
+      chassis.classList.add('is-resizing');
+      try {
+        resizeHandle.setPointerCapture(e.pointerId);
+      } catch {}
+    });
+
+    resizeHandle.addEventListener('pointermove', (e) => {
+      if (!draggingBezel) return;
+      // Centered chassis grows symmetrically, so 2x delta feels locked to the pointer
+      const nextW = Math.max(248, Math.min(maxW, startW + (e.clientX - startX) * 2));
+      chassis.style.width = `${Math.round(nextW)}px`;
+      const liveForm: DeviceForm =
+        nextW < 365 ? 'phone' : nextW < 525 ? 'tablet' : nextW < 610 ? 'desktop' : 'browser';
+      const pct = ((nextW - 248) / Math.max(1, maxW - 248)) * 100;
+      setForm(liveForm, pct, true);
+      updateDimensions();
+    });
+
+    resizeHandle.addEventListener('pointerup', finishBezelDrag);
+    resizeHandle.addEventListener('pointercancel', finishBezelDrag);
+  }
+
   const stage = document.getElementById('morph-stage');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (stage && !reduced && finePointer) {
     stage.addEventListener(
       'pointermove',
       (e) => {
-        if (document.documentElement.dataset.mode === 'recruiter') return;
+        if (document.documentElement.dataset.mode === 'recruiter' || chassis.classList.contains('is-resizing')) return;
         const r = stage.getBoundingClientRect();
         const nx = (e.clientX - r.left) / r.width - 0.5;
         const ny = (e.clientY - r.top) / r.height - 0.5;
-        chassis.style.transform = `rotateY(${(nx * 9).toFixed(2)}deg) rotateX(${(-ny * 7).toFixed(2)}deg)`;
+        chassis.style.transform = `rotateY(${(nx * 8).toFixed(2)}deg) rotateX(${(-ny * 6).toFixed(2)}deg)`;
       },
       { passive: true },
     );
@@ -185,15 +292,14 @@ export function initMorphingDevice(scrollToY?: (y: number) => void) {
     });
   }
 
-  // Unified Sticky Scroll Runway Choreography (Desktop, Tablet & Mobile):
-  // The 3D device stays framed on screen while scrolling morphs smoothly through all 4 stages (01..04).
+  // Unified Sticky Scroll Runway Choreography (Desktop, Tablet & Mobile)
   if (!reduced) {
     runwayTrigger = ScrollTrigger.create({
       trigger: runway,
       start: 'top top+=90',
       end: 'bottom bottom-=40',
       onUpdate: (self) => {
-        if (performance.now() < manualLockUntil) return;
+        if (performance.now() < manualLockUntil || chassis.classList.contains('is-resizing')) return;
         if (document.documentElement.dataset.mode === 'recruiter') return;
         const p = self.progress;
         let form: DeviceForm = 'phone';
@@ -205,7 +311,7 @@ export function initMorphingDevice(scrollToY?: (y: number) => void) {
     });
   }
 
-  // On-Demand Real Flutter 3.47 Web Mini-Widget Loader
+  // On-Demand Real Flutter 3.47 Web Mini-Widget Loader (Theme & Form Synced)
   const bootFlutterBtn = document.getElementById('boot-flutter-demo-btn') as HTMLButtonElement | null;
   const flutterWrap = document.getElementById('flutter-iframe-wrap');
   const nativeScreen = document.getElementById('device-native-screen');
@@ -215,17 +321,35 @@ export function initMorphingDevice(scrollToY?: (y: number) => void) {
     if (!flutterWrap || !nativeScreen) return;
     if (!flutterMounted) {
       flutterMounted = true;
+      const curTheme = encodeURIComponent(document.documentElement.dataset.theme || 'obsidian');
+      const curForm = encodeURIComponent(activeForm);
+
+      flutterWrap.innerHTML = `
+        <div id="flutter-boot-loader" class="flutter-boot-loader" role="status" aria-live="polite">
+          <div class="flutter-boot-loader__spinner" aria-hidden="true"></div>
+          <span class="mono">Booting Flutter 3.47 CanvasKit…</span>
+        </div>`;
+
       const iframe = document.createElement('iframe');
-      iframe.src = '/flutter-demo/index.html';
+      iframe.src = `/flutter-demo/index.html?theme=${curTheme}&form=${curForm}`;
       iframe.title = 'Live Flutter 3.47 Interactive Runtime Sandbox';
-      iframe.loading = 'lazy';
-      flutterWrap.innerHTML = '';
+      iframe.loading = 'eager';
+      iframe.addEventListener('load', () => {
+        // Fallback hide in case first-frame postMessage arrives later
+        window.setTimeout(() => {
+          document.getElementById('flutter-boot-loader')?.classList.add('is-hidden');
+          postSyncToFlutter();
+        }, 700);
+      });
+
+      flutterIframe = iframe;
       flutterWrap.appendChild(iframe);
       flutterWrap.classList.add('is-mounted');
       nativeScreen.style.display = 'none';
       bootFlutterBtn.textContent = 'Close Flutter Runtime';
     } else {
       flutterMounted = false;
+      flutterIframe = null;
       flutterWrap.innerHTML = '';
       flutterWrap.classList.remove('is-mounted');
       nativeScreen.style.display = '';

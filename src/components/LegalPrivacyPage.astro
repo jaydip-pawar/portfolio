@@ -108,11 +108,4 @@ const { app } = Astro.props;
     For privacy questions or data deletion requests, email{' '}
     <a href={`mailto:${app.supportEmail}`}>{app.supportEmail}</a>.
   </p>
-
-  <div class="callout callout--warn">
-    <strong>Author Verification Checklist (Review Before Store Submission):</strong>
-    <ol style="margin-bottom:0;">
-      {app.verificationChecklist.map((item) => <li set:html={formatInlineCode(item)} />)}
-    </ol>
-  </div>
 </LegalLayout>

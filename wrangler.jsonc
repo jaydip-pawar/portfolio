@@ -1,0 +1,25 @@
+{
+  "name": "jaydip-portfolio",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    {
+      "pattern": "jaydip.dev",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.jaydip.dev",
+      "custom_domain": true
+    }
+  ]
+}

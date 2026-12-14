@@ -1,4 +1,5 @@
 import { SITE, THEMES } from '../data/site';
+import { handleModalFocusTrap } from '../utils/focus-trap';
 
 interface EasterEggCallbacks {
   hotReload: () => void;
@@ -35,6 +36,7 @@ export function initEasterEggs(cb: EasterEggCallbacks) {
   const devGridBadge = document.getElementById('dev-grid-badge');
 
   let devGridOn = false;
+  let lastOverlayTrigger: HTMLElement | null = null;
 
   const updateDevBadge = () => {
     if (!devGridBadge) return;
@@ -58,17 +60,26 @@ export function initEasterEggs(cb: EasterEggCallbacks) {
     { passive: true },
   );
 
-  const closeAll = () => {
+  const closeAll = (restoreFocus = true) => {
+    const wasOpen =
+      paletteModal?.classList.contains('is-open') || terminalModal?.classList.contains('is-open');
+    if (!wasOpen) return;
     window.dispatchEvent(new CustomEvent('inspector:clear', { detail: { duration: 250 } }));
     paletteModal?.classList.remove('is-open');
     paletteModal?.setAttribute('aria-hidden', 'true');
     terminalModal?.classList.remove('is-open');
     terminalModal?.setAttribute('aria-hidden', 'true');
     window.dispatchEvent(new CustomEvent('modal:unlock'));
+    if (restoreFocus && lastOverlayTrigger && document.body.contains(lastOverlayTrigger)) {
+      lastOverlayTrigger.focus();
+    }
+    lastOverlayTrigger = null;
   };
 
   const openTerminal = (initialCmd?: string) => {
-    closeAll();
+    const prevTrigger = document.activeElement as HTMLElement | null;
+    closeAll(false);
+    lastOverlayTrigger = prevTrigger;
     window.dispatchEvent(new CustomEvent('inspector:clear', { detail: { duration: 350 } }));
     if (!terminalModal) return;
     terminalModal.classList.add('is-open');
@@ -409,7 +420,9 @@ export function initEasterEggs(cb: EasterEggCallbacks) {
   };
 
   const openPalette = () => {
-    closeAll();
+    const prevTrigger = document.activeElement as HTMLElement | null;
+    closeAll(false);
+    lastOverlayTrigger = prevTrigger;
     window.dispatchEvent(new CustomEvent('inspector:clear', { detail: { duration: 350 } }));
     if (!paletteModal || !paletteInput) return;
     paletteModal.classList.add('is-open');
@@ -574,8 +587,8 @@ export function initEasterEggs(cb: EasterEggCallbacks) {
   });
   document.getElementById('cmd-palette-trigger')?.addEventListener('click', openPalette);
   document.getElementById('open-terminal-btn')?.addEventListener('click', () => openTerminal());
-  document.getElementById('palette-close-btn')?.addEventListener('click', closeAll);
-  document.getElementById('terminal-close-btn')?.addEventListener('click', closeAll);
+  document.getElementById('palette-close-btn')?.addEventListener('click', () => closeAll(true));
+  document.getElementById('terminal-close-btn')?.addEventListener('click', () => closeAll(true));
 
   paletteModal?.addEventListener('click', (e) => {
     if (e.target === paletteModal) closeAll();
@@ -597,8 +610,14 @@ export function initEasterEggs(cb: EasterEggCallbacks) {
     }
 
     if (e.key === 'Escape') {
-      closeAll();
+      closeAll(true);
       return;
+    }
+
+    if (paletteModal?.classList.contains('is-open')) {
+      handleModalFocusTrap(e, paletteModal.querySelector<HTMLElement>('.palette-box'));
+    } else if (terminalModal?.classList.contains('is-open')) {
+      handleModalFocusTrap(e, terminalModal.querySelector<HTMLElement>('.terminal-box'));
     }
 
     if (typing) return;

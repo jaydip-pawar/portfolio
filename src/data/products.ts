@@ -143,9 +143,9 @@ export const FOUNDED_PRODUCTS: ProductCaseStudy[] = [
       screenTitle: 'CIFRO · PRIVACY ECOSYSTEM',
       statusChip: 'IN DEVELOPMENT · COM.PP.CIFRO',
       metrics: [
-        { k: 'Rust SDK', v: '5 Crates' },
-        { k: 'Lenses', v: 'Media + Drive' },
-        { k: 'Cloud', v: 'BYOS / E2EE' },
+        { k: 'Rust SDK', v: '5 Crates · 16KB' },
+        { k: 'Encryption', v: '64 KiB AEAD' },
+        { k: 'Passkey', v: 'O(1) Rotate' },
       ],
       rows: [
         {
@@ -218,9 +218,9 @@ export const FOUNDED_PRODUCTS: ProductCaseStudy[] = [
       },
     ],
     privacyHighlights: [
-      'Raw notifications, SMS alerts, and payment history remain strictly on-device',
-      'Zero user accounts, zero Firebase/Crashlytics, no SMS inbox history reading',
-      'Optional Shop Team relay sends only amount and payment app label — never customer PII',
+      'Raw notifications, SMS alerts, and payment history remain strictly on-device (local Room SQLite)',
+      'Zero user accounts, zero Firebase/Crashlytics, zero SMS inbox reading; Free tier funded by voluntary rewarded ads + ad-free Pro tier',
+      'Optional Shop Team relay sends only amount and payment app label (never customer PII); scrubbed detection feedback is opt-outable in Settings',
     ],
     storePrivacyToast:
       'PaySpeak store & privacy section redirect to the official PaySpeak website is currently under development — coming soon.',
@@ -229,9 +229,9 @@ export const FOUNDED_PRODUCTS: ProductCaseStudy[] = [
       screenTitle: 'PAYSPEAK · VOICE SOUNDBOX',
       statusChip: '7 LANGUAGES · OFFLINE ONNX',
       metrics: [
-        { k: 'AI Parser', v: 'On-Device' },
+        { k: 'AI Parser', v: '668 KB ONNX' },
         { k: 'Voices', v: '13 Neural' },
-        { k: 'Ledger', v: '100% Local' },
+        { k: 'Coverage', v: '164+ UPI Apps' },
       ],
       rows: [
         { title: 'Instant Payment Alerts', sub: '164+ UPI apps + Bank SMS deduplication', badge: 'LIVE' },

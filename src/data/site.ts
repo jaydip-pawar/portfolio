@@ -12,12 +12,14 @@ export const SITE = {
   fullName: 'Jaydip Bhagwan Pawar',
   shortName: 'Jaydip Pawar',
   handle: 'jaydip-pawar',
+  brandLeft: 'jaydip',
+  brandRight: '.dev',
   roleLine: 'Senior Flutter Engineer · Founder, Cifro & PaySpeak',
-  resumeTitle: 'Lead Flutter Engineer | Mobile Architecture Specialist | Fintech Systems',
+  resumeTitle: 'Senior / Lead Flutter Engineer | Mobile Architecture Specialist | Fintech Systems',
   heroHook:
     'I architect and ship production apps across mobile, web, and desktop — combining clean architecture, native performance, and disciplined AI-assisted engineering.',
   locationPublic: 'Mumbai Metropolitan Region, India',
-  availability: 'Open to Senior / Staff Flutter & Mobile Architecture roles · Select app sponsorships',
+  availability: 'Open to Senior / Lead Flutter & Mobile Architecture roles · Select app sponsorships',
   experienceYears: '6+ years',
   email: 'mrpawar@zohomail.in',
   links: {
@@ -29,7 +31,7 @@ export const SITE = {
     shivmudraWeb: 'https://marathashivmudra.in',
   },
   contactFormEndpoint: '',
-  siteUrl: 'https://jaydip-pawar.github.io',
+  siteUrl: 'https://jaydip.dev',
   seoDescription:
     'Portfolio of Jaydip Bhagwan Pawar — Senior Flutter Engineer & Mobile Architect (6+ yrs), building mobile, web, desktop, and native systems.',
 } as const;
