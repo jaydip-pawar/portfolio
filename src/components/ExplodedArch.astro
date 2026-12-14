@@ -1,0 +1,84 @@
+---
+import { EXPLODED_ARCHITECTURE } from '../data/architecture';
+import { formatInlineCode } from '../utils/format';
+const initial = EXPLODED_ARCHITECTURE.layers[0]; // Start cleanly on Layer 05 Presentation
+---
+
+<section id="architecture" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">{EXPLODED_ARCHITECTURE.eyebrow} · 5-LAYER BLUEPRINT</div>
+      <h2 class="h2">
+        {EXPLODED_ARCHITECTURE.heading}
+      </h2>
+      <p class="lead">
+        {EXPLODED_ARCHITECTURE.subheading}
+      </p>
+    </div>
+
+    <div class="arch-layout">
+      <!-- 3D Isometric Pull-Apart Stack -->
+      <div class="arch-stage" data-widget="ArchitectureBlueprint">
+        <div class="arch-stack" role="group" aria-label="5-layer mobile architecture stack">
+          <svg class="arch-pulse-svg" viewBox="0 0 400 400" aria-hidden="true">
+            <line x1="200" y1="36" x2="200" y2="364" stroke="var(--accent)" stroke-opacity="0.32" stroke-dasharray="4 5" stroke-width="1.5" />
+            <circle id="arch-pulse-1" cx="200" cy="48" r="5" fill="var(--accent)" />
+            <circle id="arch-pulse-2" cx="200" cy="340" r="4" fill="var(--accent-2)" />
+          </svg>
+
+          {EXPLODED_ARCHITECTURE.layers.map((layer) => (
+            <button
+              type="button"
+              class={`arch-slab ${layer.id === initial.id ? 'is-selected' : ''}`}
+              data-layer-id={layer.id}
+              aria-pressed={layer.id === initial.id ? 'true' : 'false'}
+              style={`--slab-accent: ${layer.accent};`}
+            >
+              <div class="arch-slab__tier">{layer.tier}</div>
+              <div class="arch-slab__title">{layer.title}</div>
+            </button>
+          ))}
+        </div>
+
+        <div class="arch-controls">
+          <label for="arch-explode-slider">Explode Depth</label>
+          <input id="arch-explode-slider" type="range" min="0" max="100" value="68" />
+          <span id="arch-explode-pct" style="color:var(--accent);min-width:3ch;text-align:right;">68%</span>
+        </div>
+      </div>
+
+      <!-- Layer Inspector Details -->
+      <aside class="arch-inspector" aria-live="polite">
+        <div id="arch-insp-tier" class="mono" style={`font-size:0.74rem;font-weight:700;color:${initial.accent};`}>
+          {initial.tier}
+        </div>
+        <h3 id="arch-insp-title" class="h3">{initial.title}</h3>
+        <p id="arch-insp-sub" style="margin:0;font-size:0.9rem;color:var(--muted);" set:html={formatInlineCode(initial.subtitle)} />
+        <p id="arch-insp-note" style="margin:0;font-size:0.93rem;color:var(--ink-2);line-height:1.6;" set:html={formatInlineCode(initial.engineeringNote)} />
+
+        <div>
+          <div class="mono" style="font-size:0.68rem;color:var(--muted);margin-bottom:0.45rem;">CORE TOOLS &amp; PATTERNS</div>
+          <div id="arch-insp-chips" style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            {initial.components.map((c) => <span class="tag">{c}</span>)}
+          </div>
+        </div>
+
+        <div style="padding-top:0.75rem;border-top:1px solid var(--border);">
+          <div class="mono" style="font-size:0.68rem;color:var(--muted);margin-bottom:0.4rem;">ENGINEERING PRINCIPLES</div>
+          <ul id="arch-insp-principles" style="margin:0;padding-left:1.15rem;display:grid;gap:0.35rem;font-size:0.86rem;color:var(--ink-2);">
+            {initial.principles.map((pr) => <li>{pr}</li>)}
+          </ul>
+        </div>
+
+        <div style="padding-top:0.75rem;border-top:1px solid var(--border);">
+          <div class="mono" style="font-size:0.68rem;color:var(--muted);margin-bottom:0.45rem;">REQUEST-TO-FRAME DATA FLOW</div>
+          <ol style="margin:0;padding-left:1.15rem;display:grid;gap:0.28rem;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-2);">
+            {EXPLODED_ARCHITECTURE.pulseFlow.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

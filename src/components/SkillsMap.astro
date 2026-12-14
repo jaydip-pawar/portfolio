@@ -1,0 +1,176 @@
+---
+import { SKILL_EDGES, SKILL_GROUPS, SKILL_NODES } from '../data/skills';
+import { formatInlineCode } from '../utils/format';
+
+const nodeMap = new Map(SKILL_NODES.map((n) => [n.id, n]));
+const groupColorMap = new Map(SKILL_GROUPS.map((g) => [g.id, g.color]));
+const initialNode = SKILL_NODES[0];
+---
+
+<section id="skills" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">SKILLS &amp; CAPABILITIES</div>
+      <h2 class="h2">
+        No skill bars. <span class="serif-accent" style="color:var(--accent);">Explore where each skill ships.</span>
+      </h2>
+      <p class="lead">
+        Select any node or skill pill below to see how my Flutter, architecture, native, performance, CI/CD, and cloud capabilities connect across industry work and personal products.
+      </p>
+    </div>
+
+    <div class="skills-filter-bar" role="group" aria-label="Filter skills by discipline">
+      <button type="button" class="skill-chip is-active" data-skill-filter="all" aria-pressed="true">
+        All Disciplines ({SKILL_NODES.length})
+      </button>
+      {SKILL_GROUPS.map((g) => (
+        <button type="button" class="skill-chip" data-skill-filter={g.id} aria-pressed="false">
+          <span style={`width:8px;height:8px;border-radius:50%;background:${g.color};display:inline-block;`} aria-hidden="true"></span>
+          <span>{g.label}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="skills-layout">
+      <div id="skills-canvas-card" class="skills-canvas-card" data-no-inspect="true">
+          <div class="skills-canvas-toolbar" aria-label="Constellation pan and zoom controls">
+            <span class="skills-canvas-hint">Drag · Pinch · +/−</span>
+            <div class="skills-zoom-group">
+              <button type="button" id="skills-zoom-out" class="skills-zoom-btn" aria-label="Zoom out" title="Zoom out">−</button>
+              <span id="skills-zoom-readout" class="skills-zoom-readout">100%</span>
+              <button type="button" id="skills-zoom-in" class="skills-zoom-btn" aria-label="Zoom in" title="Zoom in">+</button>
+              <button type="button" id="skills-zoom-reset" class="skills-zoom-btn skills-zoom-btn--wide" aria-label="Reset view" title="Reset pan & zoom">Reset</button>
+            </div>
+          </div>
+
+          <svg
+            id="skills-svg"
+            class="skills-svg"
+            viewBox="0 0 1000 560"
+            role="img"
+            aria-label="Interactive draggable and zoomable skill constellation connecting Flutter, Architecture, Native Systems, Performance, CI/CD, and Cloud skills"
+          >
+            <defs>
+              <filter id="skill-node-glow-filter" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="4.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <filter id="skill-edge-glow-filter" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <marker
+                id="skill-arrow"
+                viewBox="0 0 10 10"
+                refX="8.5"
+                refY="5"
+                markerWidth="6.5"
+                markerHeight="6.5"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1.4 L 9 5 L 0 8.6 L 2.2 5 Z" fill="var(--accent)" />
+              </marker>
+            </defs>
+
+            <g id="skills-viewport">
+              <g id="skills-base-edges">
+                {SKILL_EDGES.map(([aId, bId]) => {
+                  const a = nodeMap.get(aId);
+                  const b = nodeMap.get(bId);
+                  if (!a || !b) return null;
+                  return (
+                    <line
+                      class="skill-edge"
+                      data-from={aId}
+                      data-to={bId}
+                      x1={a.x}
+                      y1={a.y}
+                      x2={b.x}
+                      y2={b.y}
+                    />
+                  );
+                })}
+              </g>
+
+              <!-- Glowing animated directional edges & arrows for the active selection -->
+              <g id="skills-active-edges"></g>
+
+              <g id="skills-nodes-layer">
+                {SKILL_NODES.map((node) => {
+                  const col = groupColorMap.get(node.group) || '#1AD2FF';
+                  return (
+                    <g
+                      class={`skill-node ${node.id === initialNode.id ? 'is-selected' : ''}`}
+                      data-skill-id={node.id}
+                      data-skill-group={node.group}
+                      style={`--node-color: ${col}; --nx: ${node.x}px; --ny: ${node.y}px;`}
+                      tabindex="0"
+                      role="button"
+                      aria-label={`${node.label}: inspect usage`}
+                    >
+                      <circle class="skill-node__hit" cx={node.x} cy={node.y} r="24" fill="transparent" />
+                      <circle class="skill-node__pulse" cx={node.x} cy={node.y} r="13" stroke={col} />
+                      <circle class="skill-node__glow" cx={node.x} cy={node.y} r="22" fill={col} />
+                      <circle class="skill-node__ring" cx={node.x} cy={node.y} r="11.5" stroke={col} />
+                      <circle class="skill-node__core" cx={node.x} cy={node.y} r="4.8" fill={col} />
+                      <text class="skill-node__label" x={node.x} y={node.y + 28} text-anchor="middle">
+                        {node.label}
+                      </text>
+                    </g>
+                  );
+                })}
+              </g>
+            </g>
+          </svg>
+        </div>
+
+      <aside class="skill-evidence-panel" aria-live="polite">
+        <div id="skill-panel-group" class="mono" style="font-size:0.72rem;font-weight:700;color:#1AD2FF;">
+          Flutter &amp; Dart
+        </div>
+        <h3 id="skill-panel-title" class="h3">{initialNode.label}</h3>
+        <p id="skill-panel-summary" style="margin:0;font-size:0.9rem;color:var(--ink-2);">
+          {initialNode.summary}
+        </p>
+
+        <div class="mono" style="font-size:0.68rem;color:var(--muted);margin-top:0.35rem;">
+          APPLIED IN PRODUCTION
+        </div>
+        <div id="skill-panel-evidence" style="display:grid;gap:0.65rem;">
+          {initialNode.evidence.map((ev) => (
+            <div class="evidence-item">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                <strong style="font-size:0.86rem;color:var(--ink);">{ev.project}</strong>
+                <span class="mono" style="font-size:0.64rem;color:var(--accent);">{ev.context}</span>
+              </div>
+              <span style="font-size:0.83rem;color:var(--ink-2);" set:html={formatInlineCode(ev.detail)} />
+            </div>
+          ))}
+        </div>
+      </aside>
+
+      <div class="skills-pill-roster" role="group" aria-label="Select a skill to inspect usage">
+        {SKILL_NODES.map((node) => {
+          const col = groupColorMap.get(node.group) || '#1AD2FF';
+          return (
+            <button
+              type="button"
+              class={`skill-pill-btn ${node.id === initialNode.id ? 'is-selected' : ''}`}
+              data-skill-pill={node.id}
+              data-skill-group={node.group}
+            >
+              <span style={`width:7px;height:7px;border-radius:50%;background:${col};flex-shrink:0;`} aria-hidden="true"></span>
+              <span>{node.label}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>

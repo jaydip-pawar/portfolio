@@ -1,0 +1,42 @@
+---
+import { ABOUT_STORY } from '../data/site';
+import { EDUCATION } from '../data/experience';
+---
+
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal-on-scroll">
+        <div class="eyebrow">{ABOUT_STORY.eyebrow}</div>
+        <h2 class="h2" style="margin-bottom:1.35rem;">
+          {ABOUT_STORY.heading}
+        </h2>
+        <div class="about-prose">
+          {ABOUT_STORY.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+
+        <div class="education-strip">
+          {EDUCATION.map((ed) => (
+            <div class="edu-item">
+              <div class="mono" style="font-size:0.69rem;color:var(--accent);">{ed.year} · {ed.score}</div>
+              <strong style="display:block;font-size:0.9rem;margin-top:0.2rem;">{ed.degree}</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">{ed.institution}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="highlights-grid">
+        {ABOUT_STORY.highlights.map((h) => (
+          <article class="highlight-card reveal-on-scroll">
+            <span class="mono" style="font-size:0.69rem;color:var(--accent);font-weight:700;">{h.tag}</span>
+            <h3 class="h3" style="font-size:1.12rem;">{h.title}</h3>
+            <p style="margin:0;font-size:0.89rem;color:var(--ink-2);">{h.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

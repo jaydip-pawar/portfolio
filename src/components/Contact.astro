@@ -1,0 +1,188 @@
+---
+import { SITE } from '../data/site';
+
+const TOPIC_OPTIONS = [
+  {
+    value: 'hiring',
+    label: 'Hiring — Senior / Lead Flutter or Mobile Architect',
+    hint: 'Full-time / Leadership',
+  },
+  {
+    value: 'sponsor',
+    label: 'App Sponsorship — Cifro or PaySpeak',
+    hint: 'Product Backing',
+  },
+  {
+    value: 'consulting',
+    label: 'Architecture & Performance Advisory',
+    hint: 'Audit / Consulting',
+  },
+  {
+    value: 'other',
+    label: 'Other — Enter your own topic',
+    hint: 'Custom',
+  },
+] as const;
+---
+
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">CONTACT · HIRING, ARCHITECTURE &amp; SPONSORSHIP</div>
+      <h2 class="h2">
+        Let’s build something <span class="serif-accent" style="color:var(--accent);">worth inspecting.</span>
+      </h2>
+      <p class="lead">
+        {SITE.availability}. Reach out directly for Senior/Lead Flutter engineering roles, mobile architecture consulting, or backing Cifro &amp; PaySpeak.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal-on-scroll">
+        <div class="mono" style="font-size:0.72rem;color:var(--accent);font-weight:700;">DIRECT CHANNELS</div>
+
+        <div style="display:grid;gap:0.75rem;">
+          <div style="padding:0.9rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-elev);display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <div class="mono" style="font-size:0.68rem;color:var(--muted);">EMAIL</div>
+              <a href={`mailto:${SITE.email}`} style="font-weight:600;">{SITE.email}</a>
+            </div>
+            <button type="button" class="btn btn--sm" data-copy-email>Copy Email</button>
+          </div>
+
+          <div style="padding:0.9rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-elev);display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <div class="mono" style="font-size:0.68rem;color:var(--muted);">LINKEDIN</div>
+              <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" style="font-weight:600;">
+                linkedin.com/in/jaydippawar ↗
+              </a>
+            </div>
+            <span class="tag">Profile</span>
+          </div>
+
+          <div style="padding:0.9rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-elev);display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <div class="mono" style="font-size:0.68rem;color:var(--muted);">GITHUB</div>
+              <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" style="font-weight:600;">
+                github.com/jaydip-pawar ↗
+              </a>
+            </div>
+            <span class="tag">Code</span>
+          </div>
+        </div>
+
+        <div style="padding-top:0.8rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <a href={SITE.links.resumePdf} target="_blank" rel="noopener noreferrer" class="btn btn--sm">
+            Download Resume (PDF)
+          </a>
+          <button type="button" class="btn btn--ghost btn--sm" data-recruiter-toggle>
+            <span class="recruiter-btn-label">Recruiter Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Working Contact Form with Multi-Layer Spam Protection & Custom Themed Dropdown -->
+      <form id="contact-form" class="contact-card reveal-on-scroll" data-no-inspect="true" novalidate>
+        <div class="mono" style="font-size:0.72rem;color:var(--accent);font-weight:700;">SEND A MESSAGE (SPAM-PROTECTED)</div>
+
+        <!-- Honeypot field (hidden from humans; traps automated bots) -->
+        <div class="sr-only" aria-hidden="true" style="width:1px;height:1px;overflow:hidden;">
+          <label for="company_website">Company Website (leave empty)</label>
+          <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" style="width:1px;max-width:1px;" />
+        </div>
+
+        <div class="form-field">
+          <label for="contact-name">Your Name</label>
+          <input id="contact-name" name="name" type="text" required placeholder="Alex Rivera" class="form-input" />
+        </div>
+
+        <div class="form-field">
+          <label for="contact-email">Work Email</label>
+          <input id="contact-email" name="email" type="email" required placeholder="alex@company.com" class="form-input" />
+        </div>
+
+        <div class="form-field">
+          <label id="contact-topic-label" for="contact-topic-trigger">Topic</label>
+          <div id="contact-topic-select" class="custom-select">
+            <input type="hidden" id="contact-topic" name="topic" value="hiring" />
+            <button
+              type="button"
+              id="contact-topic-trigger"
+              class="form-input custom-select__trigger"
+              role="combobox"
+              aria-labelledby="contact-topic-label contact-topic-value"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="contact-topic-menu"
+            >
+              <span id="contact-topic-value" class="custom-select__value">{TOPIC_OPTIONS[0].label}</span>
+              <svg class="custom-select__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div
+              id="contact-topic-menu"
+              class="custom-select__menu"
+              role="listbox"
+              aria-labelledby="contact-topic-label"
+              hidden
+            >
+              {TOPIC_OPTIONS.map((opt, idx) => (
+                <button
+                  type="button"
+                  role="option"
+                  class={`custom-select__option ${idx === 0 ? 'is-selected' : ''}`}
+                  data-topic-value={opt.value}
+                  data-topic-label={opt.label}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                >
+                  <span class="custom-select__option-main">
+                    <span class="custom-select__dot" aria-hidden="true"></span>
+                    <span>{opt.label}</span>
+                  </span>
+                  <span class="custom-select__hint">{opt.hint}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div id="contact-custom-topic-wrap" class="form-field custom-topic-wrap" hidden>
+          <label for="contact-custom-topic">Enter Your Topic</label>
+          <input
+            id="contact-custom-topic"
+            name="custom_topic"
+            type="text"
+            placeholder="e.g., Technical review, Speaking invite, Open-source collaboration..."
+            class="form-input"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="4"
+            required
+            placeholder="Share role scope, sponsorship goals, or engineering context..."
+            class="form-input"
+          ></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="human_check">Anti-Spam Check: What is 3 + 4?</label>
+          <input id="human_check" name="human_check" type="text" inputmode="numeric" required placeholder="7" class="form-input" />
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+          <button type="submit" class="btn btn--primary magnetic">Send Message →</button>
+          <span class="mono" style="font-size:0.68rem;color:var(--muted);">Honeypot + timing + check active</span>
+        </div>
+
+        <p id="contact-status" class="mono" role="status" aria-live="polite" style="margin:0;font-size:0.76rem;color:var(--accent);min-height:1.2em;"></p>
+      </form>
+    </div>
+  </div>
+</section>

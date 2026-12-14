@@ -1,0 +1,51 @@
+---
+import { NAV_LINKS, RECRUITER_NAV_LINKS, SITE } from '../data/site';
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand-mark magnetic" href="/">
+      <span class="brand-mark__badge" aria-hidden="true">JP</span>
+      <span>jaydip<span style="color:var(--accent);">.dev</span></span>
+      <span class="sr-only"> — {SITE.shortName} Home</span>
+    </a>
+
+    <!-- Studio Mode Navigation -->
+    <nav class="header-nav header-nav--studio" aria-label="Primary navigation">
+      {NAV_LINKS.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <!-- Recruiter Mode Navigation (jumps cleanly inside the one-page dossier!) -->
+    <nav class="header-nav header-nav--recruiter" aria-label="Recruiter dossier navigation">
+      {RECRUITER_NAV_LINKS.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="pill-toggle magnetic"
+        data-recruiter-toggle
+        aria-pressed="false"
+        title="Switch between Interactive Studio and calm one-page Recruiter Mode"
+      >
+        <span class="pill-toggle__dot" aria-hidden="true"></span>
+        <span class="recruiter-btn-label">Recruiter Mode</span>
+      </button>
+
+      <button
+        type="button"
+        id="cmd-palette-trigger"
+        class="pill-toggle"
+        title="Command Center: themes, demos, tools & jump links (Cmd/Ctrl + K)"
+      >
+        <span>Cmd</span>
+        <span class="kbd" aria-hidden="true">⌘K</span>
+        <span class="sr-only">Command Center</span>
+      </button>
+    </div>
+  </div>
+</header>

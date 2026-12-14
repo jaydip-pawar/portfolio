@@ -1,0 +1,488 @@
+/* ==========================================================================
+   GLOBAL BASE, TYPOGRAPHY, STRUCTURE & ACCESSIBILITY
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--header-h) + 20px);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Hide default cursor ONLY when custom Flutter Widget Inspector cursor is active */
+html.inspector-cursor-active,
+html.inspector-cursor-active a,
+html.inspector-cursor-active button,
+html.inspector-cursor-active [role='button'],
+html.inspector-cursor-active input,
+html.inspector-cursor-active textarea,
+html.inspector-cursor-active select {
+  cursor: none !important;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-2);
+  padding: 0.08em 0.34em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: var(--radius-xs);
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Living OGL Shader Canvas */
+#shader-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity 0.4s ease;
+}
+
+html[data-theme='paper'] #shader-bg {
+  opacity: 0.42;
+}
+
+html[data-mode='recruiter'] #shader-bg,
+html[data-mode='recruiter'] .interactive-only {
+  display: none !important;
+}
+
+/* Subtle Architectural Dot Grid Texture (pure CSS, zero JS) */
+.bg-blueprint-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.45;
+}
+
+html[data-mode='recruiter'] .bg-blueprint-grid {
+  display: none;
+}
+
+/* Main Foreground Container */
+.site-shell {
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+  width: min(100% - var(--gutter) * 2, var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(4.25rem, 8.5vw, 7.5rem);
+  border-top: 1px solid var(--border);
+}
+
+.section--first {
+  border-top: none;
+  padding-top: calc(var(--header-h) + clamp(2.25rem, 5vw, 4.25rem));
+  padding-bottom: clamp(3rem, 6vw, 5.25rem);
+}
+
+/* Editorial Typography Utilities */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1.5px;
+  background: var(--accent);
+}
+
+.h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 6.2vw, 5.15rem);
+  font-weight: 700;
+  line-height: 0.99;
+  letter-spacing: -0.045em;
+}
+
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+}
+
+.h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font-size: clamp(1.03rem, 1.5vw, 1.22rem);
+  color: var(--ink-2);
+  max-width: 64ch;
+  line-height: 1.62;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.section-head {
+  display: grid;
+  gap: 1rem;
+  max-width: 780px;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+
+/* Precision Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    transform 0.22s var(--ease-out),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  will-change: transform;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.btn--primary:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--border);
+}
+
+.btn--sm {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.74rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.tag--accent {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag--amber {
+  border-color: color-mix(in srgb, var(--accent-2) 45%, transparent);
+  background: var(--accent-2-soft);
+  color: var(--accent-2);
+}
+
+.tag--ok {
+  border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+  background: color-mix(in srgb, var(--ok) 13%, transparent);
+  color: var(--ok);
+}
+
+/* Recruiter Mode Layout Toggle */
+#portfolio-main {
+  display: block;
+}
+#recruiter-view {
+  display: none;
+}
+
+html[data-mode='recruiter'] #portfolio-main {
+  display: none;
+}
+html[data-mode='recruiter'] #recruiter-view {
+  display: block;
+}
+
+/* Developer Mode (Debug Layout Grid + Widget Outlines) */
+.dev-grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  display: none;
+}
+html[data-dev-grid='true'] .dev-grid-overlay {
+  display: block;
+}
+.dev-grid-overlay__cols {
+  width: min(100% - var(--gutter) * 2, var(--container));
+  height: 100%;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+.dev-grid-overlay__cols span {
+  border-inline: 1px dashed rgba(255, 122, 69, 0.25);
+  background: rgba(255, 122, 69, 0.03);
+}
+.dev-grid-overlay__badge {
+  position: fixed;
+  top: calc(var(--header-h) + 12px);
+  right: 16px;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-xs);
+  background: var(--warn);
+  color: #090b0e;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  z-index: 905;
+}
+html[data-dev-grid='true'] [data-widget] {
+  outline: 1px dashed var(--blueprint-line);
+  outline-offset: -1px;
+}
+
+/* Kinetic scroll entrance — stays visible (never blank opacity: 0), smooth 60 FPS GPU spring on mobile & web */
+.reveal-on-scroll {
+  opacity: 0.35;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition:
+    transform 0.62s var(--ease-out) var(--stagger, 0ms),
+    opacity 0.52s ease var(--stagger, 0ms);
+  will-change: transform, opacity;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Tactile Mobile Touch Ripple (replaces desktop cursor affordance on touch screens) */
+.touch-ripple {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  pointer-events: none;
+  z-index: 955;
+  transform: scale(0.25);
+  opacity: 0.85;
+  animation: touchRippleOut 460ms var(--ease-out) forwards;
+}
+
+@keyframes touchRippleOut {
+  to {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Subtle Hero Entrance Choreography */
+@keyframes heroRise {
+  from {
+    opacity: 0.4;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-animate {
+  animation: heroRise 0.65s var(--ease-out) both;
+}
+.hero-animate--d1 { animation-delay: 60ms; }
+.hero-animate--d2 { animation-delay: 120ms; }
+.hero-animate--d3 { animation-delay: 180ms; }
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  #shader-bg,
+  .inspector-cursor,
+  .inspector-box,
+  .inspector-trail {
+    display: none !important;
+  }
+}
+
+/* Print Styles for Recruiter Mode */
+@media print {
+  header,
+  footer,
+  .interactive-only,
+  #shader-bg,
+  .bg-blueprint-grid,
+  .dev-grid-overlay {
+    display: none !important;
+  }
+  #portfolio-main {
+    display: none !important;
+  }
+  #recruiter-view {
+    display: block !important;
+    padding-top: 0 !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111317 !important;
+  }
+}

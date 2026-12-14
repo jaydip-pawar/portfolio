@@ -1,0 +1,93 @@
+---
+import { HERO_METRICS, SITE } from '../data/site';
+---
+
+<section id="hero" class="section section--first">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-role hero-animate">
+          <span class="tag tag--accent">{SITE.roleLine}</span>
+          <span class="tag">{SITE.locationPublic}</span>
+        </div>
+
+        <h1 class="h1 hero-animate hero-animate--d1" data-widget="HeroTitle">
+          {SITE.shortName}.<br />
+          One developer, <span class="serif-accent" style="color:var(--accent);">every screen.</span>
+        </h1>
+
+        <p class="hero-sub hero-animate hero-animate--d2">
+          {SITE.heroHook}
+        </p>
+
+        <div class="hero-cta-row hero-animate hero-animate--d3">
+          <a href="#products" class="btn btn--primary magnetic">
+            View Projects ↓
+          </a>
+          <a
+            href={SITE.links.resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn magnetic"
+          >
+            Download Resume (PDF)
+          </a>
+          <a href="#contact" class="btn btn--ghost magnetic">
+            Contact / Sponsor
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          {HERO_METRICS.map((m) => (
+            <div class="metric-card" title={m.source}>
+              <div class="metric-card__val">{m.value}</div>
+              <div class="metric-card__lbl">{m.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Clean Generic Engineering Capabilities Card (Projects stay in dedicated Work/Experience sections) -->
+      <aside class="hero-runtime-card hero-animate hero-animate--d2" data-widget="CapabilitiesCard" aria-label="Core engineering capabilities">
+        <div class="runtime-card__bar">
+          <div class="traffic-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span>CORE CAPABILITIES · STUDIO OVERVIEW</span>
+          <span style="color:var(--ok);">● OPEN</span>
+        </div>
+
+        <div class="runtime-card__body">
+          <div class="snapshot-list">
+            <a href="#every-screen" class="snapshot-row">
+              <span class="snapshot-row__k">MULTI-PLATFORM UI</span>
+              <strong class="snapshot-row__v">Mobile, Web &amp; Desktop Engineering</strong>
+              <span class="snapshot-row__sub">Adaptive Flutter &amp; native apps tuned for smooth 60/120 FPS</span>
+            </a>
+
+            <a href="#architecture" class="snapshot-row">
+              <span class="snapshot-row__k">ARCHITECTURE &amp; SYSTEMS</span>
+              <strong class="snapshot-row__v">Clean + DDD, Native Bridges &amp; Security</strong>
+              <span class="snapshot-row__sub">Rust FFI, Kotlin/Swift channels, encrypted local databases &amp; edge sync</span>
+            </a>
+
+            <a href="#experience" class="snapshot-row">
+              <span class="snapshot-row__k">LEADERSHIP &amp; DELIVERY</span>
+              <strong class="snapshot-row__v">Technical Ownership &amp; CI/CD Automation</strong>
+              <span class="snapshot-row__sub">Mentoring engineers, performance tuning, and AI-directed workflows</span>
+            </a>
+          </div>
+
+          <div class="runtime-card__footer">
+            <button type="button" class="btn btn--sm btn--ghost" data-open-palette>
+              Open Command Center (⌘K)
+            </button>
+            <a href="#products" class="mono" style="color:var(--accent);font-weight:600;">
+              Explore Projects ↓
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

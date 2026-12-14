@@ -1,0 +1,98 @@
+---
+import { OPEN_SOURCE_WORK, OTHER_PERSONAL_APPS } from '../data/products';
+---
+
+<section id="open-source" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">MORE PERSONAL APPS &amp; OPEN SOURCE</div>
+      <h2 class="h2">
+        Tools, launchers &amp; <span class="serif-accent" style="color:var(--accent);">Flutter open source.</span>
+      </h2>
+      <p class="lead">
+        Beyond Cifro, PaySpeak, and Maratha Shivmudra, I build custom Android utilities, publish reusable Dart/Flutter packages on pub.dev, and maintain open architecture blueprints.
+      </p>
+    </div>
+
+    <!-- Personal Android App: Samagra Launcher -->
+    <div class="oss-featured-grid">
+      {OTHER_PERSONAL_APPS.map((app) => (
+        <article class="oss-launcher-card reveal-on-scroll">
+          <div class="oss-launcher-card__head">
+            <div>
+              <span class="mono" style="font-size:0.7rem;color:var(--accent);font-weight:700;letter-spacing:0.08em;">
+                {app.category.toUpperCase()}
+              </span>
+              <h3 class="h3" style="margin-top:0.2rem;">{app.name}</h3>
+              <p style="margin:0.25rem 0 0;color:var(--muted);font-size:0.9rem;">{app.tagline}</p>
+            </div>
+            <span class="tag tag--accent">{app.status}</span>
+          </div>
+
+          <p style="margin:0;color:var(--ink-2);font-size:0.93rem;line-height:1.6;">
+            {app.summary}
+          </p>
+
+          <ul style="margin:0;padding-left:1.2rem;color:var(--ink-2);font-size:0.89rem;display:grid;gap:0.38rem;">
+            {app.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            {app.stack.map((s) => <span class="tag">{s}</span>)}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- pub.dev Packages & Open-Source Architecture Repos -->
+    <div style="margin-top:2.25rem;">
+      <div class="eyebrow">PUB.DEV PACKAGES &amp; ARCHITECTURE REPOSITORIES</div>
+      <div class="oss-grid">
+        {OPEN_SOURCE_WORK.map((item) => (
+          <article class="oss-card reveal-on-scroll">
+            <div style="display:grid;gap:0.65rem;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+                <span class="mono" style="font-size:0.7rem;color:var(--accent);font-weight:700;">
+                  {item.kind.toUpperCase()}
+                </span>
+                <span class={`tag ${item.kind === 'pub.dev Package' ? 'tag--ok' : 'tag--amber'}`}>
+                  {item.badge}
+                </span>
+              </div>
+
+              <h3 class="h3 mono" style="font-size:1.08rem;word-break:break-word;">{item.name}</h3>
+              <p style="margin:0;font-size:0.89rem;color:var(--ink-2);line-height:1.58;">
+                {item.description}
+              </p>
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.38rem;">
+                {item.highlights.map((h) => <span class="tag">{h}</span>)}
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.55rem;padding-top:0.85rem;border-top:1px solid var(--border);">
+              <a
+                href={item.primaryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--sm btn--primary magnetic"
+              >
+                {item.primaryLabel}
+              </a>
+              {item.secondaryUrl && (
+                <a
+                  href={item.secondaryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--sm btn--ghost"
+                >
+                  {item.secondaryLabel}
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

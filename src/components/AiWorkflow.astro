@@ -1,0 +1,38 @@
+---
+import { AI_WORKFLOW } from '../data/workflow';
+import { formatInlineCode } from '../utils/format';
+---
+
+<section id="ai-workflow" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">{AI_WORKFLOW.eyebrow}</div>
+      <h2 class="h2">
+        {AI_WORKFLOW.heading}
+      </h2>
+      <p class="lead">
+        {AI_WORKFLOW.subheading}
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.25rem;">
+        {AI_WORKFLOW.confirmedCapabilities.map((cap) => (
+          <span class="tag tag--amber">{cap}</span>
+        ))}
+      </div>
+    </div>
+
+    <div class="pipeline-grid">
+      {AI_WORKFLOW.stages.map((st) => (
+        <article class="pipeline-stage">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <span class="mono" style="font-size:0.8rem;font-weight:700;color:var(--accent);">STAGE {st.step}</span>
+            <span class={`tag ${st.owner === 'AI-Assisted' ? 'tag--amber' : 'tag--ok'}`}>{st.owner}</span>
+          </div>
+          <h3 class="h3" style="font-size:1.1rem;">{st.title}</h3>
+          <p style="margin:0;font-size:0.88rem;color:var(--ink-2);">{st.summary}</p>
+          <p style="margin:0;font-size:0.8rem;color:var(--muted);padding-top:0.45rem;border-top:1px solid var(--border);" set:html={formatInlineCode(st.concretePractice)} />
+          <div class="mono" style="font-size:0.7rem;color:var(--accent);">Output → {st.artifact}</div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

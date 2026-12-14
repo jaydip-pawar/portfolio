@@ -1,0 +1,173 @@
+---
+---
+
+<section id="every-screen" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">SIGNATURE EXPERIENCE · MULTI-PLATFORM CRAFT</div>
+      <h2 class="h2">
+        One engineering mindset. <span class="serif-accent" style="color:var(--accent);">Every screen size.</span>
+      </h2>
+      <p class="lead">
+        Scroll slowly through the runway below — the 3D chassis stays framed on screen while morphing smoothly through Phone, Tablet, Desktop, and Browser.
+      </p>
+    </div>
+
+    <div id="morph-runway" class="morph-runway">
+      <div class="morph-sticky">
+        <div class="morph-layout">
+          <!-- 4 Generic Form Factor Controls -->
+          <div class="morph-steps" role="group" aria-label="Target platform form factors">
+            <button type="button" class="morph-step is-active" data-morph-step="phone" aria-pressed="true">
+              <div class="morph-step__top">
+                <span class="morph-step__code">01 · PHONE</span>
+                <span class="morph-step__dims">Android &amp; iOS · 390×844</span>
+              </div>
+              <h3 class="morph-step__title">Native-Speed Mobile Apps</h3>
+              <p class="morph-step__desc">
+                Gesture-driven navigation, hardware biometrics, offline local databases, and sub-16ms frame budgets.
+              </p>
+            </button>
+
+            <button type="button" class="morph-step" data-morph-step="tablet" aria-pressed="false">
+              <div class="morph-step__top">
+                <span class="morph-step__code">02 · TABLET</span>
+                <span class="morph-step__dims">Adaptive Split · 1024×768</span>
+              </div>
+              <h3 class="morph-step__title">Master-Detail Adaptive Rails</h3>
+              <p class="morph-step__desc">
+                Navigation rails and dual-pane layouts driven by shared Clean + DDD domain logic with zero duplicated state.
+              </p>
+            </button>
+
+            <button type="button" class="morph-step" data-morph-step="desktop" aria-pressed="false">
+              <div class="morph-step__top">
+                <span class="morph-step__code">03 · DESKTOP WINDOW</span>
+                <span class="morph-step__dims">macOS · Win · Linux</span>
+              </div>
+              <h3 class="morph-step__title">Multi-Pane Desktop Workspaces</h3>
+              <p class="morph-step__desc">
+                Keyboard-first productivity shells, shared native FFI cores, and multi-column diagnostic views.
+              </p>
+            </button>
+
+            <button type="button" class="morph-step" data-morph-step="browser" aria-pressed="false">
+              <div class="morph-step__top">
+                <span class="morph-step__code">04 · BROWSER</span>
+                <span class="morph-step__dims">Web · PWA · Edge</span>
+              </div>
+              <h3 class="morph-step__title">Responsive Web &amp; Edge Apps</h3>
+              <p class="morph-step__desc">
+                Enterprise Flutter Web apps, fast static storefronts, deep-linked routes, and edge API integrations.
+              </p>
+            </button>
+          </div>
+
+          <!-- Sticky 3D Morphing Hardware Chassis -->
+          <div class="morph-stage-wrap">
+            <div id="morph-stage" class="morph-stage">
+              <!-- Compact stage switcher for tablet & mobile (replaces stacked cards scrolling behind device) -->
+              <div class="morph-compact-tabs" role="group" aria-label="Target platform form factors">
+                <button type="button" class="morph-compact-tab is-active" data-morph-step="phone" aria-pressed="true">01 Phone</button>
+                <button type="button" class="morph-compact-tab" data-morph-step="tablet" aria-pressed="false">02 Tablet</button>
+                <button type="button" class="morph-compact-tab" data-morph-step="desktop" aria-pressed="false">03 Desktop</button>
+                <button type="button" class="morph-compact-tab" data-morph-step="browser" aria-pressed="false">04 Browser</button>
+              </div>
+
+              <div class="morph-progress-bar" aria-hidden="true">
+                <span id="morph-stage-counter" class="mono">01 / 04 · PHONE</span>
+                <div class="morph-progress-track">
+                  <div id="morph-progress-fill" class="morph-progress-fill"></div>
+                </div>
+              </div>
+
+              <div id="morph-device-chassis" class="device-chassis" data-form="phone" data-widget="MorphingDevice">
+                <div class="device-chrome">
+                  <div class="traffic-dots device-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="device-island" aria-hidden="true"></div>
+                  <div id="device-url-bar" class="device-url">app://mobile-shell</div>
+                  <span id="device-chrome-title">Android / iOS · 390×844</span>
+                </div>
+
+                <!-- Reflowing Native Layout Preview -->
+                <div id="device-native-screen" class="device-screen" data-form="phone">
+                  <div class="screen-pane screen-pane--sidebar">
+                    <span class="screen-kicker">NAV RAIL</span>
+                    <span class="mono" style="font-size:0.72rem;color:var(--accent);">● Dashboard</span>
+                    <span class="mono" style="font-size:0.72rem;color:var(--muted);">○ Modules</span>
+                    <span class="mono" style="font-size:0.72rem;color:var(--muted);">○ Native Core</span>
+                    <span class="mono" style="font-size:0.72rem;color:var(--muted);">○ Telemetry</span>
+                  </div>
+
+                  <div class="screen-pane">
+                    <span id="device-screen-kicker" class="screen-kicker">MOBILE TARGET · ANDROID &amp; IOS</span>
+                    <strong id="device-screen-headline" style="font-size:1.02rem;line-height:1.25;">
+                      Compact Touch-First Shell
+                    </strong>
+                    <p id="device-screen-sub" style="margin:0;font-size:0.8rem;color:var(--ink-2);line-height:1.45;">
+                      Bottom navigation, fluid gesture physics, hardware-backed storage, and native platform channels.
+                    </p>
+                    <div class="screen-stat-grid" style="margin-top:0.35rem;">
+                      <div class="screen-mini-box">
+                        <span id="device-stat1-k" style="color:var(--muted);">Frame Budget</span>
+                        <strong id="device-stat1-v">60 / 120 FPS</strong>
+                      </div>
+                      <div class="screen-mini-box">
+                        <span id="device-stat2-k" style="color:var(--muted);">Architecture</span>
+                        <strong id="device-stat2-v">Clean + DDD</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="screen-pane screen-pane--inspector">
+                    <span class="screen-kicker">RUNTIME CHECK</span>
+                    <span class="mono" style="font-size:0.68rem;color:var(--ok);">✓ Shared domain</span>
+                    <span class="mono" style="font-size:0.68rem;color:var(--ink-2);">✓ Typed state</span>
+                    <span class="mono" style="font-size:0.68rem;color:var(--ink-2);">✓ Offline ready</span>
+                    <span class="mono" style="font-size:0.68rem;color:var(--accent);">✓ CI verified</span>
+                  </div>
+
+                  <div class="screen-pane screen-pane--web">
+                    <span class="screen-kicker">WEB CAPABILITIES</span>
+                    <strong style="font-size:0.9rem;line-height:1.25;">Built for Real Browsers</strong>
+                    <div style="display:grid;gap:0.35rem;margin-top:0.2rem;font-family:var(--font-mono);font-size:0.69rem;color:var(--ink-2);">
+                      <span><strong style="color:var(--ok);">✓</strong> Path-based deep links &amp; guards</span>
+                      <span><strong style="color:var(--ok);">✓</strong> Responsive grid &amp; keyboard UX</span>
+                      <span><strong style="color:var(--ok);">✓</strong> PWA installable &amp; static edge CDN</span>
+                      <span><strong style="color:var(--ok);">✓</strong> Semantic HTML, SEO &amp; fast loads</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- On-Demand Real Compiled Flutter 3.47 Web Mini-Widget -->
+                <div id="flutter-iframe-wrap" class="flutter-iframe-wrap"></div>
+
+                <div class="screen-nav-bottom" aria-hidden="true">
+                  <span style="color:var(--accent);">Home</span>
+                  <span>Search</span>
+                  <span>Activity</span>
+                  <span>Settings</span>
+                </div>
+              </div>
+
+              <!-- Zero-initial-cost Flutter Web Demo Launcher -->
+              <div class="flutter-lab-bar">
+                <div>
+                  <strong style="color:var(--ink);">Real Flutter 3.47 Web Mini-Widget</strong>
+                  <span style="color:var(--muted);display:block;font-size:0.68rem;">
+                    0 bytes loaded until clicked — keeps initial page &amp; Lighthouse fast.
+                  </span>
+                </div>
+                <button type="button" id="boot-flutter-demo-btn" class="btn btn--sm btn--primary">
+                  Boot Live Flutter 3.47 Widget
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

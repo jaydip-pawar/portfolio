@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update domain when custom domain is connected in astro.config.mjs
+Sitemap: https://jaydip-pawar.github.io/sitemap-index.xml

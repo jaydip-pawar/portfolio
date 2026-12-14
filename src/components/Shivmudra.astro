@@ -1,0 +1,100 @@
+---
+import { SHIVMUDRA_PROJECT } from '../data/products';
+import { formatInlineCode } from '../utils/format';
+---
+
+<!-- Respectful Civic-Heritage Section: Explicitly NO playful physics, NO tilt, NO drag, NO widget-inspector clutter on emblem -->
+<section id="maratha-shivmudra" class="section" data-no-inspect="true">
+  <div class="container">
+    <div class="shivmudra-sanctum">
+      <div class="shivmudra-header">
+        <img
+          src={SHIVMUDRA_PROJECT.icon}
+          alt="Official emblem of Maratha Shivmudra Pratishthan"
+          width="112"
+          height="112"
+          class="shivmudra-emblem"
+          loading="lazy"
+        />
+        <div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;margin-bottom:0.45rem;">
+            <span class="mono" style="font-size:0.72rem;letter-spacing:0.12em;color:#ff8f00;font-weight:700;">
+              PERSONAL &amp; COMMUNITY PROJECT
+            </span>
+            <span
+              class="mono"
+              style="font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:999px;border:1px solid rgba(255,215,0,0.35);color:#ffd700;"
+            >
+              {SHIVMUDRA_PROJECT.status}
+            </span>
+          </div>
+          <h2 class="shivmudra-title-mr">{SHIVMUDRA_PROJECT.nameMr}</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem 1.2rem;margin-top:0.3rem;font-size:0.92rem;color:#e7d7c1;">
+            <span>{SHIVMUDRA_PROJECT.nameEn}</span>
+            <span style="font-family:var(--font-devanagari);color:#ffd700;">{SHIVMUDRA_PROJECT.registration}</span>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="shivmudra-shloka">
+        {SHIVMUDRA_PROJECT.shloka}
+        <footer style="margin-top:0.35rem;font-family:var(--font-mono);font-size:0.72rem;color:#d6c09e;">
+          — {SHIVMUDRA_PROJECT.shlokaNote}
+        </footer>
+      </blockquote>
+
+      <div style="display:grid;gap:1rem;">
+        <p style="margin:0;color:#efe5d8;max-width:78ch;line-height:1.7;">
+          {SHIVMUDRA_PROJECT.summary}
+        </p>
+
+        <div>
+          <div class="mono" style="font-size:0.7rem;color:#ff8f00;letter-spacing:0.1em;margin-bottom:0.55rem;">
+            SEVEN PILLARS OF SERVICE
+          </div>
+          <div class="shivmudra-pillars">
+            {SHIVMUDRA_PROJECT.pillars.map((pillar) => (
+              <span class="shivmudra-pillar">{pillar}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="mono" style="font-size:0.7rem;color:#ffd700;letter-spacing:0.1em;margin-bottom:0.75rem;">
+          KEY ENGINEERING HIGHLIGHTS
+        </div>
+        <div class="shivmudra-eng-grid">
+          {SHIVMUDRA_PROJECT.engineeringHighlights.map((item) => (
+            <article class="shivmudra-eng-card">
+              <h3 style="margin:0;font-size:1.02rem;color:#faf4ec;">{item.title}</h3>
+              <p style="margin:0;font-size:0.88rem;color:#dfd3c3;line-height:1.58;" set:html={formatInlineCode(item.detail)} />
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;border-top:1px solid rgba(255,215,0,0.2);">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+          {SHIVMUDRA_PROJECT.platforms.map((pl) => (
+            <span
+              class="mono"
+              style="font-size:0.7rem;padding:0.25rem 0.65rem;border-radius:6px;border:1px solid rgba(255,215,0,0.22);color:#e7d7c1;"
+            >
+              {pl}
+            </span>
+          ))}
+        </div>
+        <a
+          href={SHIVMUDRA_PROJECT.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mono"
+          style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.62rem 1.05rem;border-radius:8px;background:#ff6f00;color:#120706;font-size:0.78rem;font-weight:700;"
+        >
+          Visit marathashivmudra.in ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,193 @@
+---
+import { SITE } from '../data/site';
+import { EDUCATION, ENTERPRISE_CONTRIBUTIONS, EXPERIENCE_TIMELINE } from '../data/experience';
+import { FOUNDED_PRODUCTS, OPEN_SOURCE_WORK, OTHER_PERSONAL_APPS, SHIVMUDRA_PROJECT } from '../data/products';
+import { SKILL_GROUPS, SKILL_NODES } from '../data/skills';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{SITE.fullName} — Resume</title>
+    <style>
+      @page { size: A4; margin: 10mm 13mm; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        color: #111418;
+        font-size: 8.8pt;
+        line-height: 1.33;
+        background: #ffffff;
+      }
+      .sheet { max-width: 780px; margin: 0 auto; }
+      header {
+        text-align: center;
+        padding-bottom: 6px;
+        border-bottom: 1.5px solid #111418;
+        margin-bottom: 8px;
+      }
+      h1 { margin: 0; font-size: 16pt; letter-spacing: 0.03em; }
+      .sub { margin: 2px 0 3px; font-weight: 600; color: #243040; font-size: 9.4pt; }
+      .meta { font-size: 8.2pt; color: #475569; }
+      .meta a { color: #0f4c81; text-decoration: none; }
+      section { margin-bottom: 7px; }
+      h2 {
+        margin: 8px 0 4px;
+        font-size: 9.2pt;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 2px;
+        color: #0f172a;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .entry {
+        margin-bottom: 4.5px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      p { margin: 0 0 4px; color: #1e293b; }
+      .row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+      .role { font-weight: 700; font-size: 9.1pt; color: #0f172a; }
+      .period { font-size: 8.1pt; color: #475569; white-space: nowrap; }
+      .org { font-size: 8.5pt; color: #334155; margin-bottom: 1.5px; }
+      ul { margin: 1.5px 0 3px; padding-left: 14px; }
+      li { margin-bottom: 1.5px; color: #1e293b; }
+      .edu-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        font-size: 8.4pt;
+        break-inside: avoid;
+      }
+      .skills-list { display: grid; gap: 2px; font-size: 8.4pt; break-inside: avoid; }
+    </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <header>
+        <h1>JAYDIP BHAGWAN PAWAR</h1>
+        <div class="sub">{SITE.resumeTitle}</div>
+        <div class="meta">
+          {SITE.locationPublic} · <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ·
+          <a href={SITE.links.linkedin}>linkedin.com/in/jaydippawar</a> ·
+          <a href={SITE.links.github}>github.com/jaydip-pawar</a>
+        </div>
+      </header>
+
+      <section>
+        <h2>Summary</h2>
+        <p>
+          Senior Flutter Engineer with 6+ years of experience building and evolving scalable cross-platform systems across fintech and enterprise domains. Owned architecture and end-to-end delivery of multi-geo banking platforms, driving performance optimization, maintainable system design, and engineering process improvements. Experienced in modular architecture design, CI/CD implementation, and automation workflows to enhance development velocity, code quality, and long-term system reliability.
+        </p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        {EXPERIENCE_TIMELINE.map((e) => (
+          <div class="entry">
+            <div class="row-head">
+              <span class="role">{e.role}</span>
+              <span class="period">{e.period}</span>
+            </div>
+            <div class="org">{e.company} — {e.location}</div>
+            <ul>
+              {e.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Industry Projects</h2>
+        {ENTERPRISE_CONTRIBUTIONS.map((ep) => (
+          <div class="entry">
+            <div class="row-head">
+              <span class="role">{ep.name} — {ep.domain}</span>
+              <span class="period">{ep.availability}</span>
+            </div>
+            <ul>
+              {ep.contributions.map((c) => <li>{c}</li>)}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Independent Products &amp; Open Source</h2>
+        {FOUNDED_PRODUCTS.map((p) => (
+          <div class="entry">
+            <div class="row-head">
+              <span class="role">{p.name} — {p.category} ({p.packageId})</span>
+              <span class="period">{p.status}</span>
+            </div>
+            <ul>
+              <li>{p.summary}</li>
+              <li>Stack: {p.stack.join(' · ')}</li>
+            </ul>
+          </div>
+        ))}
+        <div class="entry">
+          <div class="row-head">
+            <span class="role">{SHIVMUDRA_PROJECT.nameEn}</span>
+            <span class="period">{SHIVMUDRA_PROJECT.status}</span>
+          </div>
+          <ul>
+            <li>Bilingual (Marathi &amp; English) Flutter Web membership, custom Devanagari syllable keyboard, atomic district ID minting, and public QR verification portal.</li>
+          </ul>
+        </div>
+        {OTHER_PERSONAL_APPS.map((app) => (
+          <div class="entry">
+            <div class="row-head">
+              <span class="role">{app.name} — {app.category}</span>
+              <span class="period">{app.status}</span>
+            </div>
+            <ul>
+              <li>{app.summary}</li>
+            </ul>
+          </div>
+        ))}
+        <div class="entry">
+          <div class="row-head">
+            <span class="role">Open Source Packages &amp; Architecture Blueprints</span>
+            <span class="period">pub.dev &amp; GitHub</span>
+          </div>
+          <ul>
+            {OPEN_SOURCE_WORK.map((o) => (
+              <li><strong>{o.name}</strong> ({o.badge}): {o.description}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <div class="skills-list">
+          {SKILL_GROUPS.map((g) => (
+            <div>
+              <strong>{g.label}:</strong>{' '}
+              {SKILL_NODES.filter((n) => n.group === g.id).map((n) => n.label).join(', ')}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="edu-grid">
+          {EDUCATION.map((ed) => (
+            <div>
+              <strong>{ed.degree}</strong><br />
+              <span>{ed.institution} · {ed.year} · {ed.score}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

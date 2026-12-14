@@ -1,0 +1,118 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import type { AppLegalSpec } from '../data/legal';
+import { formatInlineCode } from '../utils/format';
+
+interface Props {
+  app: AppLegalSpec;
+}
+
+const { app } = Astro.props;
+---
+
+<LegalLayout
+  title={`${app.name} — Privacy Policy`}
+  description={`Privacy Policy for ${app.name} detailing device permissions, third-party services, and data handling.`}
+  appSlug={app.slug}
+  appName={app.name}
+  activeTab="privacy"
+>
+  <h1>{app.name} — Privacy Policy</h1>
+  <div class="meta-bar">
+    <span><strong>Developer:</strong> {app.developerName}</span>
+    <span><strong>Package ID:</strong> <code>{app.packageId}</code></span>
+    <span><strong>Last Updated:</strong> {app.lastUpdated}</span>
+  </div>
+
+  <p>
+    This Privacy Policy describes how <strong>{app.name}</strong> handles data, device permissions, and third-party services. Every disclosure below is drafted directly from the permissions, dependencies, and network endpoints present in the {app.name} codebase.
+  </p>
+
+  <h2>1. Strictly Local On-Device Processing</h2>
+  <ul>
+    {app.dataFlows.localOnly.map((item) => <li set:html={formatInlineCode(item)} />)}
+  </ul>
+
+  <h2>2. Optional &amp; Outbound Data Flows</h2>
+  <ul>
+    {app.dataFlows.outboundOptional.map((item) => <li set:html={formatInlineCode(item)} />)}
+  </ul>
+
+  <h2>3. Android Permissions Used</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:36%;">Permission</th>
+        <th>Why It Is Needed</th>
+      </tr>
+    </thead>
+    <tbody>
+      {app.permissionsAndroid.map((perm) => (
+        <tr>
+          <td><code>{perm.name}</code></td>
+          <td set:html={formatInlineCode(perm.purpose)} />
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  {app.permissionsIos && (
+    <>
+      <h2>4. iOS Usage Descriptions &amp; Capabilities</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36%;">Info.plist Key / Capability</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          {app.permissionsIos.map((perm) => (
+            <tr>
+              <td><code>{perm.name}</code></td>
+              <td set:html={formatInlineCode(perm.purpose)} />
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )}
+
+  <h2>{app.permissionsIos ? '5.' : '4.'} Third-Party SDKs &amp; External Services</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%;">Service / SDK</th>
+        <th style="width:20%;">Category</th>
+        <th>Data Shared</th>
+      </tr>
+    </thead>
+    <tbody>
+      {app.sdksAndServices.map((sdk) => (
+        <tr>
+          <td><strong set:html={formatInlineCode(sdk.name)} /></td>
+          <td>{sdk.category}</td>
+          <td set:html={formatInlineCode(sdk.dataShared)} />
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>{app.permissionsIos ? '6.' : '5.'} User Accounts, Retention &amp; Data Deletion</h2>
+  <ul>
+    {app.dataFlows.retentionAndDeletion.map((item) => <li set:html={formatInlineCode(item)} />)}
+  </ul>
+
+  <h2>{app.permissionsIos ? '7.' : '6.'} Contact for Privacy Requests</h2>
+  <p>
+    For privacy questions or data deletion requests, email{' '}
+    <a href={`mailto:${app.supportEmail}`}>{app.supportEmail}</a>.
+  </p>
+
+  <div class="callout callout--warn">
+    <strong>Author Verification Checklist (Review Before Store Submission):</strong>
+    <ol style="margin-bottom:0;">
+      {app.verificationChecklist.map((item) => <li set:html={formatInlineCode(item)} />)}
+    </ol>
+  </div>
+</LegalLayout>

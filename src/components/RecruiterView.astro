@@ -1,0 +1,127 @@
+---
+import { SITE } from '../data/site';
+import { EDUCATION, ENTERPRISE_CONTRIBUTIONS, EXPERIENCE_TIMELINE } from '../data/experience';
+import { FOUNDED_PRODUCTS, OPEN_SOURCE_WORK, OTHER_PERSONAL_APPS, SHIVMUDRA_PROJECT } from '../data/products';
+import { SKILL_GROUPS, SKILL_NODES } from '../data/skills';
+---
+
+<section id="recruiter-view" class="recruiter-shell" aria-label="Recruiter Mode calm one-page dossier">
+  <div class="container">
+    <div class="recruiter-paper">
+      <div id="rec-summary" style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:1rem;padding-bottom:1.25rem;border-bottom:2px solid #101318;">
+        <div>
+          <div class="mono" style="font-size:0.72rem;color:#0047db;font-weight:700;letter-spacing:0.08em;">
+            RECRUITER MODE · ZERO ANIMATION · ONE-PAGE SUMMARY
+          </div>
+          <h1 style="margin:0.35rem 0 0.25rem;font-size:clamp(1.75rem,3.5vw,2.45rem);line-height:1.1;">
+            {SITE.fullName}
+          </h1>
+          <p style="margin:0;font-size:1rem;color:#2b323d;font-weight:600;">
+            {SITE.resumeTitle} · Founder, Cifro &amp; PaySpeak
+          </p>
+          <p class="mono" style="margin:0.45rem 0 0;font-size:0.78rem;color:#545e6e;">
+            {SITE.locationPublic} · <a href={`mailto:${SITE.email}`} style="color:#0047db;">{SITE.email}</a> ·
+            <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" style="color:#0047db;">LinkedIn</a> ·
+            <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" style="color:#0047db;">GitHub</a>
+          </p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <a href={SITE.links.resumePdf} target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+            Download Resume (PDF)
+          </a>
+          <button type="button" class="btn btn--sm" onclick="window.print()">Print Page</button>
+          <button type="button" class="btn btn--sm" data-recruiter-toggle>
+            <span class="recruiter-btn-label">Exit Recruiter Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <h2 style="margin:0 0 0.5rem;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;color:#0047db;font-family:var(--font-mono);">
+          Executive Summary
+        </h2>
+        <p style="margin:0;color:#2b323d;font-size:0.96rem;">
+          Senior Flutter Engineer with <strong>6+ years of experience</strong> architecting and shipping scalable cross-platform fintech and enterprise systems. Currently building internal enterprise <strong>Flutter Web</strong> banking applications for ICICI Bank via Skillmine Technology. Previously Architecture &amp; Technical Lead at Snapwork Technologies — architected ICICI’s <strong>iMobile Global</strong> across 6 geographies, reduced login latency from <strong>~6s to ~2s</strong>, mentored 5 engineers, and led the <strong>iGlobal / RIB</strong> web+mobile ecosystem. Independently founded <strong>Cifro</strong> (zero-knowledge privacy ecosystem in development · Flutter + 5-crate Rust SDK) and <strong>PaySpeak</strong> (Native Kotlin + 668 KB ONNX neural soundbox).
+        </p>
+      </div>
+
+      <div id="rec-experience">
+        <h2 style="margin:0 0 0.75rem;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;color:#0047db;font-family:var(--font-mono);">
+          Industrial Experience &amp; Client Apps
+        </h2>
+        <div style="display:grid;gap:1.15rem;">
+          {EXPERIENCE_TIMELINE.map((exp) => (
+            <div style="padding-bottom:1rem;border-bottom:1px solid rgba(16,19,24,0.1);">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+                <strong>{exp.role} — {exp.company}</strong>
+                <span class="mono" style="font-size:0.78rem;color:#545e6e;">{exp.period} · {exp.location}</span>
+              </div>
+              <ul style="margin:0.45rem 0 0;padding-left:1.2rem;color:#2b323d;font-size:0.9rem;display:grid;gap:0.25rem;">
+                {exp.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div style="margin-top:0.85rem;display:grid;gap:0.4rem;font-size:0.88rem;color:#2b323d;">
+          <strong style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;color:#545e6e;">Key Apps Shipped in Industry:</strong>
+          {ENTERPRISE_CONTRIBUTIONS.map((ep) => (
+            <div>
+              <strong>{ep.name}</strong> ({ep.availability}) — {ep.contributions[0]}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div id="rec-products">
+        <h2 style="margin:0 0 0.75rem;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;color:#0047db;font-family:var(--font-mono);">
+          Independent Products &amp; Personal Work
+        </h2>
+        <div style="display:grid;gap:0.75rem;font-size:0.91rem;color:#2b323d;">
+          {FOUNDED_PRODUCTS.map((p) => (
+            <div>
+              <strong>{p.name}</strong> ({p.status} · <code>{p.packageId}</code>) — {p.summary}
+            </div>
+          ))}
+          <div>
+            <strong>{SHIVMUDRA_PROJECT.nameEn}</strong> ({SHIVMUDRA_PROJECT.status}) — Bilingual Flutter Web membership, custom Devanagari keyboard, atomic district ID minting, and public QR verification portal.
+          </div>
+          {OTHER_PERSONAL_APPS.map((app) => (
+            <div>
+              <strong>{app.name}</strong> ({app.status}) — {app.summary}
+            </div>
+          ))}
+          <div>
+            <strong>Open Source (pub.dev &amp; GitHub):</strong>{' '}
+            {OPEN_SOURCE_WORK.map((o) => `${o.name} (${o.badge})`).join(' · ')}
+          </div>
+        </div>
+      </div>
+
+      <div id="rec-skills">
+        <h2 style="margin:0 0 0.75rem;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;color:#0047db;font-family:var(--font-mono);">
+          Technical Skills
+        </h2>
+        <div style="display:grid;gap:0.45rem;font-size:0.88rem;color:#2b323d;">
+          {SKILL_GROUPS.map((g) => (
+            <div>
+              <strong>{g.label}:</strong>{' '}
+              {SKILL_NODES.filter((n) => n.group === g.id).map((n) => n.label).join(', ')}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div id="rec-education">
+        <h2 style="margin:0 0 0.55rem;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;color:#0047db;font-family:var(--font-mono);">
+          Education
+        </h2>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem 1.8rem;font-size:0.89rem;color:#2b323d;">
+          {EDUCATION.map((e) => (
+            <div><strong>{e.degree}</strong> — {e.institution} ({e.year}, {e.score})</div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

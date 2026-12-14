@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import MorphingDevice from '../components/MorphingDevice.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import ProductsDeck from '../components/ProductsDeck.astro';
+import Shivmudra from '../components/Shivmudra.astro';
+import PersonalAndOss from '../components/PersonalAndOss.astro';
+import ExplodedArch from '../components/ExplodedArch.astro';
+import SkillsMap from '../components/SkillsMap.astro';
+import AiWorkflow from '../components/AiWorkflow.astro';
+import Sponsor from '../components/Sponsor.astro';
+import Contact from '../components/Contact.astro';
+import RecruiterView from '../components/RecruiterView.astro';
+import Footer from '../components/Footer.astro';
+import Overlays from '../components/Overlays.astro';
+---
+
+<BaseLayout>
+  <Header />
+
+  <main id="main-content">
+    <div id="portfolio-main">
+      <!-- 1. Identity & Multi-Platform Craft -->
+      <Hero />
+      <MorphingDevice />
+      <About />
+
+      <!-- 2. Industrial Experience & Company Apps (Collective) -->
+      <Experience />
+
+      <!-- 3. Independent Products & Personal Work (Strictly Separate) -->
+      <ProductsDeck />
+      <Shivmudra />
+      <PersonalAndOss />
+
+      <!-- 4. Architecture, Skills & Workflow -->
+      <ExplodedArch />
+      <SkillsMap />
+      <AiWorkflow />
+
+      <!-- 5. Compact Sponsor Strip & Contact -->
+      <Sponsor />
+      <Contact />
+    </div>
+
+    <RecruiterView />
+  </main>
+
+  <Footer />
+  <Overlays />
+
+  <script src="../scripts/main.ts"></script>
+</BaseLayout>

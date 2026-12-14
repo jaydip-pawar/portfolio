@@ -1,0 +1,122 @@
+---
+import { SITE } from '../data/site';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/components.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  isNotePage?: boolean;
+}
+
+const {
+  title = `${SITE.shortName} — ${SITE.roleLine}`,
+  description = SITE.seoDescription,
+  canonicalPath = '/',
+  isNotePage = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.siteUrl).toString();
+const ogImage = new URL('/og-image.png', SITE.siteUrl).toString();
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.fullName,
+  jobTitle: 'Senior Flutter Engineer & Mobile Architect',
+  description: SITE.seoDescription,
+  url: SITE.siteUrl,
+  email: `mailto:${SITE.email}`,
+  sameAs: [SITE.links.github, SITE.links.linkedin, SITE.links.cifroWeb, SITE.links.payspeakWeb],
+  knowsAbout: [
+    'Flutter',
+    'Dart',
+    'Mobile Architecture',
+    'Fintech Systems',
+    'Rust FFI',
+    'Android Kotlin',
+    'ONNX Runtime',
+    'Clean Architecture',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="obsidian" data-mode="studio">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#090B0E" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content={isNotePage ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Fast Non-Blocking Preconnected Fonts (Space Grotesk + Instrument Serif + JetBrains Mono + Noto Serif Devanagari) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      id="google-fonts-css"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+    />
+    <script is:inline>
+      (() => {
+        const l = document.getElementById('google-fonts-css');
+        if (l) {
+          if (l.sheet) l.media = 'all';
+          else l.addEventListener('load', () => { l.media = 'all'; }, { once: true });
+        }
+      })();
+    </script>
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+
+    <!-- Instant Theme & Recruiter Mode Hydration Before Paint (Prevents Flash) -->
+    <script is:inline>
+      (() => {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const storedTheme = localStorage.getItem('jp_theme');
+          if (storedTheme && ['obsidian', 'paper', 'phosphor', 'clay'].includes(storedTheme)) {
+            document.documentElement.dataset.theme = storedTheme;
+          }
+          const wantsRecruiter =
+            params.get('recruiter') === '1' || localStorage.getItem('jp_mode') === 'recruiter';
+          if (wantsRecruiter) {
+            document.documentElement.dataset.mode = 'recruiter';
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <canvas id="shader-bg" aria-hidden="true"></canvas>
+    <div class="bg-blueprint-grid" aria-hidden="true"></div>
+    <div class="site-shell">
+      <slot />
+    </div>
+  </body>
+</html>

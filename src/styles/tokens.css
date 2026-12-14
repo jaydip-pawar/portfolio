@@ -1,0 +1,136 @@
+/* ==========================================================================
+   DESIGN TOKENS — 4 Hot Reload Themes + Maratha Shivmudra + Recruiter Mode
+   Zero cliché purple-blue gradients. Engineered for WCAG AA+ contrast.
+   ========================================================================== */
+
+:root,
+html[data-theme='obsidian'] {
+  --bg: #090b0e;
+  --bg-elev: #0f1319;
+  --surface: #131820;
+  --surface-2: #19202b;
+  --surface-code: #0b0f14;
+  --ink: #f2f5f8;
+  --ink-2: #b9c4d1;
+  --muted: #8492a6;
+  --border: rgba(232, 240, 248, 0.11);
+  --border-strong: rgba(232, 240, 248, 0.22);
+  --accent: #1ad2ff;
+  --accent-ink: #041118;
+  --accent-soft: rgba(26, 210, 255, 0.13);
+  --accent-2: #ffb020;
+  --accent-2-soft: rgba(255, 176, 32, 0.14);
+  --ok: #2bd999;
+  --warn: #ff7a45;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --blueprint-line: rgba(26, 210, 255, 0.28);
+  color-scheme: dark;
+}
+
+html[data-theme='paper'] {
+  --bg: #f5f2eb;
+  --bg-elev: #fcfaf5;
+  --surface: #fffdf9;
+  --surface-2: #efeae0;
+  --surface-code: #141820;
+  --ink: #111317;
+  --ink-2: #343b46;
+  --muted: #586272;
+  --border: rgba(17, 19, 23, 0.12);
+  --border-strong: rgba(17, 19, 23, 0.26);
+  --accent: #0052ff;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(0, 82, 255, 0.1);
+  --accent-2: #d9461f;
+  --accent-2-soft: rgba(217, 70, 31, 0.11);
+  --ok: #0e8a5f;
+  --warn: #c4411b;
+  --shadow: 0 22px 54px rgba(17, 19, 23, 0.1);
+  --blueprint-line: rgba(0, 82, 255, 0.28);
+  color-scheme: light;
+}
+
+html[data-theme='phosphor'] {
+  --bg: #070d0b;
+  --bg-elev: #0c1613;
+  --surface: #101e19;
+  --surface-2: #162922;
+  --surface-code: #060b09;
+  --ink: #ecf4f0;
+  --ink-2: #b3c9be;
+  --muted: #7b998b;
+  --border: rgba(215, 245, 232, 0.12);
+  --border-strong: rgba(215, 245, 232, 0.24);
+  --accent: #38f5a6;
+  --accent-ink: #04150e;
+  --accent-soft: rgba(56, 245, 166, 0.13);
+  --accent-2: #ff7a45;
+  --accent-2-soft: rgba(255, 122, 69, 0.14);
+  --ok: #38f5a6;
+  --warn: #ffb020;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --blueprint-line: rgba(56, 245, 166, 0.3);
+  color-scheme: dark;
+}
+
+html[data-theme='clay'] {
+  --bg: #120f0d;
+  --bg-elev: #1a1512;
+  --surface: #211b17;
+  --surface-2: #2b231e;
+  --surface-code: #0e0b09;
+  --ink: #faf4ec;
+  --ink-2: #d4c6b6;
+  --muted: #9e8d7b;
+  --border: rgba(250, 240, 226, 0.12);
+  --border-strong: rgba(250, 240, 226, 0.24);
+  --accent: #f59e0b;
+  --accent-ink: #160f05;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-2: #38bdf8;
+  --accent-2-soft: rgba(56, 189, 248, 0.14);
+  --ok: #34d399;
+  --warn: #fb7185;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+  --blueprint-line: rgba(245, 158, 11, 0.32);
+  color-scheme: dark;
+}
+
+/* Typography & Layout Scales */
+:root {
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-devanagari: 'Noto Serif Devanagari', Georgia, serif;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --container: 1220px;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --header-h: 68px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Recruiter Mode forces high-contrast crisp reading palette */
+html[data-mode='recruiter'] {
+  --bg: #faf9f6;
+  --bg-elev: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f2f0ea;
+  --ink: #101318;
+  --ink-2: #2b323d;
+  --muted: #545e6e;
+  --border: rgba(16, 19, 24, 0.13);
+  --border-strong: rgba(16, 19, 24, 0.25);
+  --accent: #0047db;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(0, 71, 219, 0.08);
+  --accent-2: #b45309;
+  color-scheme: light;
+}

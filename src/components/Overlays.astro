@@ -1,0 +1,117 @@
+---
+---
+
+<!-- 1. Flutter Widget Inspector Custom Cursor, Bounding Box (layered below appbar/modals) & Trail -->
+<canvas id="inspector-trail" class="inspector-trail interactive-only" aria-hidden="true"></canvas>
+<div id="inspector-box" class="inspector-box interactive-only" aria-hidden="true">
+  <span id="inspector-badge" class="inspector-badge">Widget · 0×0px</span>
+</div>
+<div id="inspector-cursor" class="inspector-cursor interactive-only" aria-hidden="true">
+  <div id="inspector-reticle" class="inspector-reticle"></div>
+</div>
+
+<!-- 2. Hot Reload Shockwave Overlay & Universal Action Toast -->
+<div id="hot-reload-wave" class="hot-reload-wave interactive-only" aria-hidden="true"></div>
+<div id="hot-reload-toast" class="hot-reload-toast" role="status" aria-live="polite"></div>
+
+<!-- 3. Unified Compact Bottom-Right Studio Dock (Live FPS + Hot Reload Theme) -->
+<div class="studio-dock interactive-only" aria-label="Studio runtime controls">
+  <button
+    type="button"
+    id="fps-meter"
+    class="fps-meter"
+    title="Live Compositor Frame Meter (click to toggle ms detail)"
+  >
+    <canvas id="fps-sparkline" width="56" height="18" aria-hidden="true"></canvas>
+    <span id="fps-readout">60 FPS</span>
+    <span class="sr-only">Live Frame Rate Meter</span>
+  </button>
+
+  <button
+    type="button"
+    id="hot-reload-fab"
+    class="hot-reload-fab magnetic"
+    title="Hot Reload Theme with Shockwave Ripple (Shortcut: R)"
+  >
+    <svg class="hot-reload-fab__icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13 2L4.5 13.5h6.2L9.8 22 19.5 10.5h-6.2L13 2z" />
+    </svg>
+    <span id="hot-reload-theme-name" class="hot-reload-fab__label">Obsidian</span>
+    <span class="sr-only">Hot Reload Theme</span>
+  </button>
+</div>
+
+<!-- 4. Developer Mode Layout Grid Overlay (Shift + G or via Cmd+K) -->
+<div class="dev-grid-overlay interactive-only" aria-hidden="true">
+  <div id="dev-grid-badge" class="dev-grid-overlay__badge">DEV GRID</div>
+  <div class="dev-grid-overlay__cols">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- 5. Upgraded Interactive Command Center Modal (Cmd/Ctrl + K) -->
+<div
+  id="palette-modal"
+  class="overlay-modal"
+  data-lenis-prevent
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  aria-label="Command Center"
+>
+  <div class="palette-box">
+    <div style="display:flex;align-items:center;padding-right:0.75rem;">
+      <input
+        id="palette-input"
+        type="text"
+        class="palette-input"
+        placeholder="Search actions: hire, flutter, cifro, payspeak, theme, inspector, grid..."
+        autocomplete="off"
+      />
+      <button type="button" id="palette-close-btn" class="btn btn--sm btn--ghost">ESC</button>
+    </div>
+
+    <!-- Instant Live Theme Switcher Bar inside Command Center -->
+    <div class="palette-theme-bar">
+      <span class="mono" style="font-size:0.68rem;color:var(--muted);">HOT RELOAD THEME:</span>
+      <div id="palette-themes" class="palette-themes"></div>
+    </div>
+
+    <div id="palette-list" class="palette-list" data-lenis-prevent></div>
+
+    <div class="palette-footer">
+      <span><span class="kbd">↑</span> <span class="kbd">↓</span> Navigate · <span class="kbd">Enter</span> Run</span>
+      <span><span class="kbd">R</span> Theme · <span class="kbd">`</span> Terminal · <span class="kbd">Shift+G</span> Grid</span>
+    </div>
+  </div>
+</div>
+
+<!-- 6. Hidden Developer Terminal (` key or Footer button) -->
+<div
+  id="terminal-modal"
+  class="overlay-modal"
+  data-lenis-prevent
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  aria-label="Developer terminal"
+>
+  <div class="terminal-box">
+    <div class="runtime-card__bar" style="background:#111720;border-bottom-color:rgba(255,255,255,0.1);">
+      <div class="traffic-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <span>jaydip@every-screen — zsh (type `hire jaydip` or `help`)</span>
+      <button type="button" id="terminal-close-btn" class="terminal-close-btn">Close [ESC]</button>
+    </div>
+    <div id="terminal-output" class="terminal-output" data-lenis-prevent>
+      <div style="color:#8ea3bc;">Welcome to Jaydip's interactive portfolio shell. Type <span style="color:#1AD2FF;">help</span> or <span style="color:#38F5A6;">hire jaydip</span>.</div>
+    </div>
+    <form id="terminal-form" class="terminal-input-row">
+      <span style="color:#1AD2FF;">jaydip@every-screen:~$</span>
+      <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command input" placeholder="hire jaydip" />
+    </form>
+  </div>
+</div>
