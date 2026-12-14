@@ -33,7 +33,7 @@ export const SITE = {
   contactFormEndpoint: '',
   siteUrl: 'https://jaydip.dev',
   seoDescription:
-    'Portfolio of Jaydip Bhagwan Pawar — Senior Flutter Engineer & Mobile Architect (6+ yrs), building mobile, web, desktop, and native systems.',
+    'Jaydip Pawar (Jaydip Bhagwan Pawar · JP) — Senior Flutter Engineer & Mobile Architect (6+ yrs), Founder of Cifro & PaySpeak. Mobile, web, desktop & native apps.',
 } as const;
 
 export const THEMES: ThemePreset[] = [

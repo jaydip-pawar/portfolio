@@ -18,34 +18,82 @@ const {
   isNotePage = false,
 } = Astro.props;
 
-const baseOrigin = Astro.site?.toString() || SITE.siteUrl;
-const canonicalUrl = new URL(canonicalPath, baseOrigin).toString();
-const ogImage = new URL('/og-image.png', baseOrigin).toString();
+const baseOrigin = (Astro.site?.toString() || SITE.siteUrl).replace(/\/$/, '');
+const canonicalUrl = new URL(canonicalPath, `${baseOrigin}/`).toString();
+const ogImage = new URL('/og-image.png', `${baseOrigin}/`).toString();
 
-const personJsonLd = {
+const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: SITE.fullName,
-  jobTitle: 'Senior Flutter Engineer & Mobile Architect',
-  description: SITE.seoDescription,
-  url: baseOrigin,
-  email: `mailto:${SITE.email}`,
-  sameAs: [
-    SITE.links.github,
-    SITE.links.linkedin,
-    SITE.links.cifroWeb,
-    SITE.links.payspeakWeb,
-    SITE.links.shivmudraWeb,
-  ].filter(Boolean),
-  knowsAbout: [
-    'Flutter',
-    'Dart',
-    'Mobile Architecture',
-    'Fintech Systems',
-    'Rust FFI',
-    'Android Kotlin',
-    'ONNX Runtime',
-    'Clean Architecture',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${baseOrigin}/#person`,
+      name: SITE.fullName,
+      alternateName: ['Jaydip Pawar', 'Jaydip', 'JP', 'Jaydip B. Pawar', 'jaydip-pawar', 'jaydip.dev'],
+      givenName: 'Jaydip',
+      additionalName: 'Bhagwan',
+      familyName: 'Pawar',
+      jobTitle: 'Senior Flutter Engineer & Mobile Architect',
+      description: SITE.seoDescription,
+      url: `${baseOrigin}/`,
+      image: ogImage,
+      email: `mailto:${SITE.email}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressRegion: 'Maharashtra',
+        addressCountry: 'IN',
+      },
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Skillmine Technology',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'University of Mumbai',
+      },
+      sameAs: [
+        SITE.links.github,
+        SITE.links.linkedin,
+        'https://github.com/Wing-Works',
+        SITE.links.cifroWeb,
+        SITE.links.payspeakWeb,
+        SITE.links.shivmudraWeb,
+        'https://pub.dev/packages/expandable_column',
+        'https://pub.dev/packages/twofold',
+      ].filter(Boolean),
+      knowsAbout: [
+        'Flutter',
+        'Dart',
+        'Flutter Web',
+        'Mobile Architecture',
+        'Clean Architecture',
+        'Fintech Systems',
+        'Rust FFI',
+        'Android Kotlin',
+        'ONNX Runtime',
+        'CI/CD',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${baseOrigin}/#website`,
+      url: `${baseOrigin}/`,
+      name: `${SITE.shortName} — Portfolio (jaydip.dev)`,
+      alternateName: ['Jaydip', 'Jaydip Pawar', 'JP', 'jaydip.dev'],
+      description: SITE.seoDescription,
+      inLanguage: 'en',
+      publisher: { '@id': `${baseOrigin}/#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${baseOrigin}/#profilepage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${baseOrigin}/#website` },
+      mainEntity: { '@id': `${baseOrigin}/#person` },
+    },
   ],
 };
 ---
@@ -57,12 +105,15 @@ const personJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.fullName} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#090B0E" />
 
     <!-- Open Graph / Social Preview -->
     <meta property="og:site_name" content={SITE.shortName} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content={isNotePage ? 'article' : 'website'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -101,8 +152,8 @@ const personJsonLd = {
       />
     </noscript>
 
-    <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    <!-- Structured Data (Person + WebSite + ProfilePage @graph) -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <!-- Instant Theme, Recruiter Mode & Theme-Color Hydration Before Paint -->
     <script is:inline>
